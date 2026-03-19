@@ -7,13 +7,13 @@ import {
 } from "./provider-attribution.js";
 
 describe("provider attribution", () => {
-  it("resolves the canonical OpenClaw product and runtime version", () => {
+  it("resolves the canonical JARVIS product and runtime version", () => {
     const identity = resolveProviderAttributionIdentity({
       OPENCLAW_VERSION: "2026.3.99",
     });
 
     expect(identity).toEqual({
-      product: "OpenClaw",
+      product: "JARVIS",
       version: "2026.3.99",
     });
   });
@@ -29,12 +29,12 @@ describe("provider attribution", () => {
       verification: "vendor-documented",
       hook: "request-headers",
       docsUrl: "https://openrouter.ai/docs/app-attribution",
-      reviewNote: "Documented app attribution headers. Verified in OpenClaw runtime wrapper.",
-      product: "OpenClaw",
+      reviewNote: "Documented app attribution headers. Verified in JARVIS runtime wrapper.",
+      product: "JARVIS",
       version: "2026.3.14",
       headers: {
-        "HTTP-Referer": "https://openclaw.ai",
-        "X-OpenRouter-Title": "OpenClaw",
+        "HTTP-Referer": "https://jarvis.ai",
+        "X-OpenRouter-Title": "JARVIS",
         "X-OpenRouter-Categories": "cli-agent",
       },
     });
@@ -46,8 +46,8 @@ describe("provider attribution", () => {
         OPENCLAW_VERSION: "2026.3.14",
       }),
     ).toEqual({
-      "HTTP-Referer": "https://openclaw.ai",
-      "X-OpenRouter-Title": "OpenClaw",
+      "HTTP-Referer": "https://jarvis.ai",
+      "X-OpenRouter-Title": "JARVIS",
       "X-OpenRouter-Categories": "cli-agent",
     });
   });
@@ -60,16 +60,16 @@ describe("provider attribution", () => {
       hook: "request-headers",
       reviewNote:
         "OpenAI native traffic supports hidden originator/User-Agent attribution. Verified against the Codex wire contract.",
-      product: "OpenClaw",
+      product: "JARVIS",
       version: "2026.3.14",
       headers: {
-        originator: "openclaw",
-        "User-Agent": "openclaw/2026.3.14",
+        originator: "jarvis",
+        "User-Agent": "jarvis/2026.3.14",
       },
     });
     expect(resolveProviderAttributionHeaders("openai", { OPENCLAW_VERSION: "2026.3.14" })).toEqual({
-      originator: "openclaw",
-      "User-Agent": "openclaw/2026.3.14",
+      originator: "jarvis",
+      "User-Agent": "jarvis/2026.3.14",
     });
   });
 
@@ -83,11 +83,11 @@ describe("provider attribution", () => {
       hook: "request-headers",
       reviewNote:
         "OpenAI Codex ChatGPT-backed traffic supports the same hidden originator/User-Agent attribution contract.",
-      product: "OpenClaw",
+      product: "JARVIS",
       version: "2026.3.14",
       headers: {
-        originator: "openclaw",
-        "User-Agent": "openclaw/2026.3.14",
+        originator: "jarvis",
+        "User-Agent": "jarvis/2026.3.14",
       },
     });
   });

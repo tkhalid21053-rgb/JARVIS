@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/matrix";
+export * from "jarvis/plugin-sdk/matrix";

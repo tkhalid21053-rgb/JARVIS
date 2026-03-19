@@ -1,10 +1,10 @@
 import {
   createScopedChannelConfigAdapter,
   createScopedDmSecurityResolver,
-} from "openclaw/plugin-sdk/channel-config-helpers";
-import { createAllowlistProviderRouteAllowlistWarningCollector } from "openclaw/plugin-sdk/channel-policy";
-import { createChannelPluginBase } from "openclaw/plugin-sdk/core";
-import { createDelegatedSetupWizardProxy } from "openclaw/plugin-sdk/setup";
+} from "jarvis/plugin-sdk/channel-config-helpers";
+import { createAllowlistProviderRouteAllowlistWarningCollector } from "jarvis/plugin-sdk/channel-policy";
+import { createChannelPluginBase } from "jarvis/plugin-sdk/core";
+import { createDelegatedSetupWizardProxy } from "jarvis/plugin-sdk/setup";
 import {
   buildChannelConfigSchema,
   formatWhatsAppConfigAllowFromEntries,
@@ -15,7 +15,7 @@ import {
   resolveWhatsAppGroupToolPolicy,
   WhatsAppConfigSchema,
   type ChannelPlugin,
-} from "openclaw/plugin-sdk/whatsapp-core";
+} from "jarvis/plugin-sdk/whatsapp-core";
 import {
   listWhatsAppAccountIds,
   resolveDefaultWhatsAppAccountId,

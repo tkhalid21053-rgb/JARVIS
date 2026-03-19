@@ -1,1 +1,1 @@
-export { createWhatsAppLoginTool as createRuntimeWhatsAppLoginTool } from "openclaw/plugin-sdk/whatsapp";
+export { createWhatsAppLoginTool as createRuntimeWhatsAppLoginTool } from "jarvis/plugin-sdk/whatsapp";

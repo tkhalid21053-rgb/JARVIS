@@ -1,6 +1,6 @@
-import { resolveFetch } from "openclaw/plugin-sdk/infra-runtime";
-import { generateSecureUuid } from "openclaw/plugin-sdk/infra-runtime";
-import { fetchWithTimeout } from "openclaw/plugin-sdk/text-runtime";
+import { resolveFetch } from "jarvis/plugin-sdk/infra-runtime";
+import { generateSecureUuid } from "jarvis/plugin-sdk/infra-runtime";
+import { fetchWithTimeout } from "jarvis/plugin-sdk/text-runtime";
 
 export type SignalRpcOptions = {
   baseUrl: string;

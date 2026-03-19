@@ -1,44 +1,44 @@
-import * as bluebubblesSdk from "openclaw/plugin-sdk/bluebubbles";
-import * as channelPairingSdk from "openclaw/plugin-sdk/channel-pairing";
-import * as channelReplyPipelineSdk from "openclaw/plugin-sdk/channel-reply-pipeline";
-import * as channelRuntimeSdk from "openclaw/plugin-sdk/channel-runtime";
-import * as channelSendResultSdk from "openclaw/plugin-sdk/channel-send-result";
-import * as channelSetupSdk from "openclaw/plugin-sdk/channel-setup";
-import * as coreSdk from "openclaw/plugin-sdk/core";
+import * as bluebubblesSdk from "jarvis/plugin-sdk/bluebubbles";
+import * as channelPairingSdk from "jarvis/plugin-sdk/channel-pairing";
+import * as channelReplyPipelineSdk from "jarvis/plugin-sdk/channel-reply-pipeline";
+import * as channelRuntimeSdk from "jarvis/plugin-sdk/channel-runtime";
+import * as channelSendResultSdk from "jarvis/plugin-sdk/channel-send-result";
+import * as channelSetupSdk from "jarvis/plugin-sdk/channel-setup";
+import * as coreSdk from "jarvis/plugin-sdk/core";
 import type {
   ChannelMessageActionContext as CoreChannelMessageActionContext,
-  OpenClawPluginApi as CoreOpenClawPluginApi,
+  JARVISPluginApi as CoreJARVISPluginApi,
   PluginRuntime as CorePluginRuntime,
-} from "openclaw/plugin-sdk/core";
-import * as directoryRuntimeSdk from "openclaw/plugin-sdk/directory-runtime";
-import * as discordSdk from "openclaw/plugin-sdk/discord";
-import * as imessageSdk from "openclaw/plugin-sdk/imessage";
-import * as imessageCoreSdk from "openclaw/plugin-sdk/imessage-core";
-import * as lazyRuntimeSdk from "openclaw/plugin-sdk/lazy-runtime";
-import * as ollamaSetupSdk from "openclaw/plugin-sdk/ollama-setup";
-import * as providerModelsSdk from "openclaw/plugin-sdk/provider-models";
-import * as providerSetupSdk from "openclaw/plugin-sdk/provider-setup";
-import * as replyPayloadSdk from "openclaw/plugin-sdk/reply-payload";
-import * as routingSdk from "openclaw/plugin-sdk/routing";
-import * as runtimeSdk from "openclaw/plugin-sdk/runtime";
-import * as sandboxSdk from "openclaw/plugin-sdk/sandbox";
-import * as secretInputSdk from "openclaw/plugin-sdk/secret-input";
-import * as selfHostedProviderSetupSdk from "openclaw/plugin-sdk/self-hosted-provider-setup";
-import * as setupSdk from "openclaw/plugin-sdk/setup";
-import * as slackSdk from "openclaw/plugin-sdk/slack";
-import * as telegramSdk from "openclaw/plugin-sdk/telegram";
-import * as testingSdk from "openclaw/plugin-sdk/testing";
-import * as webhookIngressSdk from "openclaw/plugin-sdk/webhook-ingress";
-import * as whatsappSdk from "openclaw/plugin-sdk/whatsapp";
-import * as whatsappActionRuntimeSdk from "openclaw/plugin-sdk/whatsapp-action-runtime";
-import * as whatsappLoginQrSdk from "openclaw/plugin-sdk/whatsapp-login-qr";
+} from "jarvis/plugin-sdk/core";
+import * as directoryRuntimeSdk from "jarvis/plugin-sdk/directory-runtime";
+import * as discordSdk from "jarvis/plugin-sdk/discord";
+import * as imessageSdk from "jarvis/plugin-sdk/imessage";
+import * as imessageCoreSdk from "jarvis/plugin-sdk/imessage-core";
+import * as lazyRuntimeSdk from "jarvis/plugin-sdk/lazy-runtime";
+import * as ollamaSetupSdk from "jarvis/plugin-sdk/ollama-setup";
+import * as providerModelsSdk from "jarvis/plugin-sdk/provider-models";
+import * as providerSetupSdk from "jarvis/plugin-sdk/provider-setup";
+import * as replyPayloadSdk from "jarvis/plugin-sdk/reply-payload";
+import * as routingSdk from "jarvis/plugin-sdk/routing";
+import * as runtimeSdk from "jarvis/plugin-sdk/runtime";
+import * as sandboxSdk from "jarvis/plugin-sdk/sandbox";
+import * as secretInputSdk from "jarvis/plugin-sdk/secret-input";
+import * as selfHostedProviderSetupSdk from "jarvis/plugin-sdk/self-hosted-provider-setup";
+import * as setupSdk from "jarvis/plugin-sdk/setup";
+import * as slackSdk from "jarvis/plugin-sdk/slack";
+import * as telegramSdk from "jarvis/plugin-sdk/telegram";
+import * as testingSdk from "jarvis/plugin-sdk/testing";
+import * as webhookIngressSdk from "jarvis/plugin-sdk/webhook-ingress";
+import * as whatsappSdk from "jarvis/plugin-sdk/whatsapp";
+import * as whatsappActionRuntimeSdk from "jarvis/plugin-sdk/whatsapp-action-runtime";
+import * as whatsappLoginQrSdk from "jarvis/plugin-sdk/whatsapp-login-qr";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import type { ChannelMessageActionContext } from "../channels/plugins/types.js";
 import type { PluginRuntime } from "../plugins/runtime/types.js";
-import type { OpenClawPluginApi } from "../plugins/types.js";
+import type { JARVISPluginApi } from "../plugins/types.js";
 import type {
   ChannelMessageActionContext as SharedChannelMessageActionContext,
-  OpenClawPluginApi as SharedOpenClawPluginApi,
+  JARVISPluginApi as SharedJARVISPluginApi,
   PluginRuntime as SharedPluginRuntime,
 } from "./channel-plugin-common.js";
 import { pluginSdkSubpaths } from "./entrypoints.js";
@@ -47,12 +47,12 @@ const importPluginSdkSubpath = (specifier: string) => import(/* @vite-ignore */ 
 
 const bundledExtensionSubpathLoaders = pluginSdkSubpaths.map((id: string) => ({
   id,
-  load: () => importPluginSdkSubpath(`openclaw/plugin-sdk/${id}`),
+  load: () => importPluginSdkSubpath(`jarvis/plugin-sdk/${id}`),
 }));
 
 const asExports = (mod: object) => mod as Record<string, unknown>;
-const accountHelpersSdk = await import("openclaw/plugin-sdk/account-helpers");
-const allowlistEditSdk = await import("openclaw/plugin-sdk/allowlist-config-edit");
+const accountHelpersSdk = await import("jarvis/plugin-sdk/account-helpers");
+const allowlistEditSdk = await import("jarvis/plugin-sdk/allowlist-config-edit");
 
 describe("plugin-sdk subpath exports", () => {
   it("keeps legacy compat out of the curated public list", () => {
@@ -187,7 +187,7 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("exports shared core types used by bundled channels", () => {
-    expectTypeOf<CoreOpenClawPluginApi>().toMatchTypeOf<OpenClawPluginApi>();
+    expectTypeOf<CoreJARVISPluginApi>().toMatchTypeOf<JARVISPluginApi>();
     expectTypeOf<CorePluginRuntime>().toMatchTypeOf<PluginRuntime>();
     expectTypeOf<CoreChannelMessageActionContext>().toMatchTypeOf<ChannelMessageActionContext>();
   });
@@ -198,7 +198,7 @@ describe("plugin-sdk subpath exports", () => {
   });
 
   it("keeps core shared types aligned with the channel prelude", () => {
-    expectTypeOf<CoreOpenClawPluginApi>().toMatchTypeOf<SharedOpenClawPluginApi>();
+    expectTypeOf<CoreJARVISPluginApi>().toMatchTypeOf<SharedJARVISPluginApi>();
     expectTypeOf<CorePluginRuntime>().toMatchTypeOf<SharedPluginRuntime>();
     expectTypeOf<CoreChannelMessageActionContext>().toMatchTypeOf<SharedChannelMessageActionContext>();
   });

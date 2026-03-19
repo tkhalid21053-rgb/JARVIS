@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawKit
+import JARVISKit
 
 struct TalkModeGatewayConfigState {
     let activeProvider: String

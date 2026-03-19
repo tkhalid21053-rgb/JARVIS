@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/nostr";
+export * from "jarvis/plugin-sdk/nostr";

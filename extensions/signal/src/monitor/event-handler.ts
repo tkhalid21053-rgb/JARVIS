@@ -1,40 +1,40 @@
-import { resolveHumanDelayConfig } from "openclaw/plugin-sdk/agent-runtime";
-import { createChannelReplyPipeline } from "openclaw/plugin-sdk/channel-reply-pipeline";
-import { resolveControlCommandGate } from "openclaw/plugin-sdk/channel-runtime";
+import { resolveHumanDelayConfig } from "jarvis/plugin-sdk/agent-runtime";
+import { createChannelReplyPipeline } from "jarvis/plugin-sdk/channel-reply-pipeline";
+import { resolveControlCommandGate } from "jarvis/plugin-sdk/channel-runtime";
 import {
   createChannelInboundDebouncer,
   shouldDebounceTextInbound,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { logInboundDrop, logTypingFailure } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveMentionGatingWithBypass } from "openclaw/plugin-sdk/channel-runtime";
-import { normalizeSignalMessagingTarget } from "openclaw/plugin-sdk/channel-runtime";
-import { recordInboundSession } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveChannelGroupRequireMention } from "openclaw/plugin-sdk/config-runtime";
-import { readSessionUpdatedAt, resolveStorePath } from "openclaw/plugin-sdk/config-runtime";
-import { enqueueSystemEvent } from "openclaw/plugin-sdk/infra-runtime";
-import { kindFromMime } from "openclaw/plugin-sdk/media-runtime";
-import { hasControlCommand } from "openclaw/plugin-sdk/reply-runtime";
-import { dispatchInboundMessage } from "openclaw/plugin-sdk/reply-runtime";
+} from "jarvis/plugin-sdk/channel-runtime";
+import { logInboundDrop, logTypingFailure } from "jarvis/plugin-sdk/channel-runtime";
+import { resolveMentionGatingWithBypass } from "jarvis/plugin-sdk/channel-runtime";
+import { normalizeSignalMessagingTarget } from "jarvis/plugin-sdk/channel-runtime";
+import { recordInboundSession } from "jarvis/plugin-sdk/channel-runtime";
+import { resolveChannelGroupRequireMention } from "jarvis/plugin-sdk/config-runtime";
+import { readSessionUpdatedAt, resolveStorePath } from "jarvis/plugin-sdk/config-runtime";
+import { enqueueSystemEvent } from "jarvis/plugin-sdk/infra-runtime";
+import { kindFromMime } from "jarvis/plugin-sdk/media-runtime";
+import { hasControlCommand } from "jarvis/plugin-sdk/reply-runtime";
+import { dispatchInboundMessage } from "jarvis/plugin-sdk/reply-runtime";
 import {
   formatInboundEnvelope,
   formatInboundFromLabel,
   resolveEnvelopeFormatOptions,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "jarvis/plugin-sdk/reply-runtime";
 import {
   buildPendingHistoryContextFromMap,
   clearHistoryEntriesIfEnabled,
   recordPendingHistoryEntryIfEnabled,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { buildMentionRegexes, matchesMentionPatterns } from "openclaw/plugin-sdk/reply-runtime";
-import { createReplyDispatcherWithTyping } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { danger, logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
+} from "jarvis/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "jarvis/plugin-sdk/reply-runtime";
+import { buildMentionRegexes, matchesMentionPatterns } from "jarvis/plugin-sdk/reply-runtime";
+import { createReplyDispatcherWithTyping } from "jarvis/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "jarvis/plugin-sdk/routing";
+import { danger, logVerbose, shouldLogVerbose } from "jarvis/plugin-sdk/runtime-env";
 import {
   DM_GROUP_ACCESS_REASON,
   resolvePinnedMainDmOwnerFromAllowlist,
-} from "openclaw/plugin-sdk/security-runtime";
-import { normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "jarvis/plugin-sdk/security-runtime";
+import { normalizeE164 } from "jarvis/plugin-sdk/text-runtime";
 import {
   formatSignalPairingIdLine,
   formatSignalSenderDisplay,

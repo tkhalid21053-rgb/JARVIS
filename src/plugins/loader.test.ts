@@ -39,13 +39,13 @@ const {
   getActivePluginRegistry,
   getActivePluginRegistryKey,
   getGlobalHookRunner,
-  loadOpenClawPlugins,
+  loadJARVISPlugins,
   resetGlobalHookRunner,
   setActivePluginRegistry,
 } = await importFreshPluginTestModules();
 
 type TempPlugin = { dir: string; file: string; id: string };
-type PluginLoadConfig = NonNullable<Parameters<typeof loadOpenClawPlugins>[0]>["config"];
+type PluginLoadConfig = NonNullable<Parameters<typeof loadJARVISPlugins>[0]>["config"];
 
 function chmodSafeDir(dir: string) {
   if (process.platform === "win32") {
@@ -65,7 +65,7 @@ function mkdirSafe(dir: string) {
   chmodSafeDir(dir);
 }
 
-const fixtureRoot = mkdtempSafe(path.join(os.tmpdir(), "openclaw-plugin-"));
+const fixtureRoot = mkdtempSafe(path.join(os.tmpdir(), "jarvis-plugin-"));
 let tempDirIndex = 0;
 const prevBundledDir = process.env.OPENCLAW_BUNDLED_PLUGINS_DIR;
 const EMPTY_PLUGIN_SCHEMA = { type: "object", additionalProperties: false, properties: {} };
@@ -113,7 +113,7 @@ function writePlugin(params: {
   const file = path.join(dir, filename);
   fs.writeFileSync(file, params.body, "utf-8");
   fs.writeFileSync(
-    path.join(dir, "openclaw.plugin.json"),
+    path.join(dir, "jarvis.plugin.json"),
     JSON.stringify(
       {
         id: params.id,
@@ -134,7 +134,7 @@ function loadBundledMemoryPluginRegistry(options?: {
 }) {
   if (!options && cachedBundledMemoryDir) {
     process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = cachedBundledMemoryDir;
-    return loadOpenClawPlugins({
+    return loadJARVISPlugins({
       cache: false,
       workspaceDir: cachedBundledMemoryDir,
       config: {
@@ -162,7 +162,7 @@ function loadBundledMemoryPluginRegistry(options?: {
           name: options.packageMeta.name,
           version: options.packageMeta.version,
           description: options.packageMeta.description,
-          openclaw: { extensions: [`./${pluginFilename}`] },
+          jarvis: { extensions: [`./${pluginFilename}`] },
         },
         null,
         2,
@@ -184,7 +184,7 @@ function loadBundledMemoryPluginRegistry(options?: {
   }
   process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
 
-  return loadOpenClawPlugins({
+  return loadJARVISPlugins({
     cache: false,
     workspaceDir: bundledDir,
     config: {
@@ -210,7 +210,7 @@ function setupBundledTelegramPlugin() {
   process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = cachedBundledTelegramDir;
 }
 
-function expectTelegramLoaded(registry: ReturnType<typeof loadOpenClawPlugins>) {
+function expectTelegramLoaded(registry: ReturnType<typeof loadJARVISPlugins>) {
   const telegram = registry.plugins.find((entry) => entry.id === "telegram");
   expect(telegram?.status).toBe("loaded");
   expect(registry.channels.some((entry) => entry.plugin.id === "telegram")).toBe(true);
@@ -224,10 +224,10 @@ function loadRegistryFromSinglePlugin(params: {
   plugin: TempPlugin;
   pluginConfig?: Record<string, unknown>;
   includeWorkspaceDir?: boolean;
-  options?: Omit<Parameters<typeof loadOpenClawPlugins>[0], "cache" | "workspaceDir" | "config">;
+  options?: Omit<Parameters<typeof loadJARVISPlugins>[0], "cache" | "workspaceDir" | "config">;
 }) {
   const pluginConfig = params.pluginConfig ?? {};
-  return loadOpenClawPlugins({
+  return loadJARVISPlugins({
     cache: false,
     ...(params.includeWorkspaceDir === false ? {} : { workspaceDir: params.plugin.dir }),
     ...params.options,
@@ -242,9 +242,9 @@ function loadRegistryFromSinglePlugin(params: {
 
 function loadRegistryFromAllowedPlugins(
   plugins: TempPlugin[],
-  options?: Omit<Parameters<typeof loadOpenClawPlugins>[0], "cache" | "config">,
+  options?: Omit<Parameters<typeof loadJARVISPlugins>[0], "cache" | "config">,
 ) {
-  return loadOpenClawPlugins({
+  return loadJARVISPlugins({
     cache: false,
     ...options,
     config: {
@@ -280,7 +280,7 @@ function createEscapingEntryFixture(params: { id: string; sourceBody: string }) 
   const linkedEntry = path.join(pluginDir, "entry.cjs");
   fs.writeFileSync(outsideEntry, params.sourceBody, "utf-8");
   fs.writeFileSync(
-    path.join(pluginDir, "openclaw.plugin.json"),
+    path.join(pluginDir, "jarvis.plugin.json"),
     JSON.stringify(
       {
         id: params.id,
@@ -307,7 +307,7 @@ function createPluginSdkAliasFixture(params?: {
   mkdirSafe(path.dirname(distFile));
   fs.writeFileSync(
     path.join(root, "package.json"),
-    JSON.stringify({ name: "openclaw", type: "module" }, null, 2),
+    JSON.stringify({ name: "jarvis", type: "module" }, null, 2),
     "utf-8",
   );
   fs.writeFileSync(srcFile, params?.srcBody ?? "export {};\n", "utf-8");
@@ -323,7 +323,7 @@ function createPluginRuntimeAliasFixture(params?: { srcBody?: string; distBody?:
   mkdirSafe(path.dirname(distFile));
   fs.writeFileSync(
     path.join(root, "package.json"),
-    JSON.stringify({ name: "openclaw", type: "module" }, null, 2),
+    JSON.stringify({ name: "jarvis", type: "module" }, null, 2),
     "utf-8",
   );
   fs.writeFileSync(
@@ -348,10 +348,10 @@ function loadBundleFixture(params: {
   useNoBundledPlugins();
   const workspaceDir = makeTempDir();
   const stateDir = makeTempDir();
-  const bundleRoot = path.join(workspaceDir, ".openclaw", "extensions", params.pluginId);
+  const bundleRoot = path.join(workspaceDir, ".jarvis", "extensions", params.pluginId);
   params.build(bundleRoot);
   return withEnv({ OPENCLAW_STATE_DIR: stateDir, ...params.env }, () =>
-    loadOpenClawPlugins({
+    loadJARVISPlugins({
       workspaceDir,
       onlyPluginIds: params.onlyPluginIds ?? [params.pluginId],
       config: {
@@ -369,7 +369,7 @@ function loadBundleFixture(params: {
 }
 
 function expectNoUnwiredBundleDiagnostic(
-  registry: ReturnType<typeof loadOpenClawPlugins>,
+  registry: ReturnType<typeof loadJARVISPlugins>,
   pluginId: string,
 ) {
   expect(
@@ -382,7 +382,7 @@ function expectNoUnwiredBundleDiagnostic(
 }
 
 function resolveLoadedPluginSource(
-  registry: ReturnType<typeof loadOpenClawPlugins>,
+  registry: ReturnType<typeof loadJARVISPlugins>,
   pluginId: string,
 ) {
   return fs.realpathSync(registry.plugins.find((entry) => entry.id === pluginId)?.source ?? "");
@@ -390,8 +390,8 @@ function resolveLoadedPluginSource(
 
 function expectCachePartitionByPluginSource(params: {
   pluginId: string;
-  loadFirst: () => ReturnType<typeof loadOpenClawPlugins>;
-  loadSecond: () => ReturnType<typeof loadOpenClawPlugins>;
+  loadFirst: () => ReturnType<typeof loadJARVISPlugins>;
+  loadSecond: () => ReturnType<typeof loadJARVISPlugins>;
   expectedFirstSource: string;
   expectedSecondSource: string;
 }) {
@@ -408,8 +408,8 @@ function expectCachePartitionByPluginSource(params: {
 }
 
 function expectCacheMissThenHit(params: {
-  loadFirst: () => ReturnType<typeof loadOpenClawPlugins>;
-  loadVariant: () => ReturnType<typeof loadOpenClawPlugins>;
+  loadFirst: () => ReturnType<typeof loadJARVISPlugins>;
+  loadVariant: () => ReturnType<typeof loadJARVISPlugins>;
 }) {
   const first = params.loadFirst();
   const second = params.loadVariant();
@@ -442,7 +442,7 @@ function createSetupEntryChannelPluginFixture(params: {
     JSON.stringify(
       {
         name: params.packageName,
-        openclaw: {
+        jarvis: {
           extensions: ["./index.cjs"],
           setupEntry: "./setup-entry.cjs",
           ...(params.startupDeferConfiguredChannelFullLoadUntilAfterListen
@@ -460,7 +460,7 @@ function createSetupEntryChannelPluginFixture(params: {
     "utf-8",
   );
   fs.writeFileSync(
-    path.join(pluginDir, "openclaw.plugin.json"),
+    path.join(pluginDir, "jarvis.plugin.json"),
     JSON.stringify(
       {
         id: params.id,
@@ -529,10 +529,10 @@ module.exports = {
 
 function createEnvResolvedPluginFixture(pluginId: string) {
   useNoBundledPlugins();
-  const openclawHome = makeTempDir();
+  const jarvisHome = makeTempDir();
   const ignoredHome = makeTempDir();
   const stateDir = makeTempDir();
-  const pluginDir = path.join(openclawHome, "plugins", pluginId);
+  const pluginDir = path.join(jarvisHome, "plugins", pluginId);
   mkdirSafe(pluginDir);
   const plugin = writePlugin({
     id: pluginId,
@@ -542,7 +542,7 @@ function createEnvResolvedPluginFixture(pluginId: string) {
   });
   const env = {
     ...process.env,
-    OPENCLAW_HOME: openclawHome,
+    OPENCLAW_HOME: jarvisHome,
     HOME: ignoredHome,
     OPENCLAW_STATE_DIR: stateDir,
     CLAWDBOT_STATE_DIR: undefined,
@@ -577,7 +577,7 @@ function expectEscapingEntryRejected(params: {
     throw err;
   }
 
-  const registry = loadOpenClawPlugins({
+  const registry = loadJARVISPlugins({
     cache: false,
     config: {
       plugins: {
@@ -654,7 +654,7 @@ describe("bundle plugins", () => {
     useNoBundledPlugins();
     const workspaceDir = makeTempDir();
     const stateDir = makeTempDir();
-    const bundleRoot = path.join(workspaceDir, ".openclaw", "extensions", "sample-bundle");
+    const bundleRoot = path.join(workspaceDir, ".jarvis", "extensions", "sample-bundle");
     mkdirSafe(path.join(bundleRoot, ".codex-plugin"));
     mkdirSafe(path.join(bundleRoot, "skills"));
     fs.writeFileSync(
@@ -672,7 +672,7 @@ describe("bundle plugins", () => {
     );
 
     const registry = withEnv({ OPENCLAW_STATE_DIR: stateDir }, () =>
-      loadOpenClawPlugins({
+      loadJARVISPlugins({
         workspaceDir,
         onlyPluginIds: ["sample-bundle"],
         config: {
@@ -828,7 +828,7 @@ afterAll(() => {
   }
 });
 
-describe("loadOpenClawPlugins", () => {
+describe("loadJARVISPlugins", () => {
   it("disables bundled plugins by default", () => {
     const bundledDir = makeTempDir();
     writePlugin({
@@ -839,7 +839,7 @@ describe("loadOpenClawPlugins", () => {
     });
     process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       config: {
         plugins: {
@@ -865,7 +865,7 @@ describe("loadOpenClawPlugins", () => {
             },
           },
         } satisfies PluginLoadConfig,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expectTelegramLoaded(registry);
         },
       },
@@ -881,7 +881,7 @@ describe("loadOpenClawPlugins", () => {
             enabled: true,
           },
         } satisfies PluginLoadConfig,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expectTelegramLoaded(registry);
         },
       },
@@ -899,7 +899,7 @@ describe("loadOpenClawPlugins", () => {
             },
           },
         } satisfies PluginLoadConfig,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const telegram = registry.plugins.find((entry) => entry.id === "telegram");
           expect(telegram?.status).toBe("disabled");
           expect(telegram?.error).toBe("disabled in config");
@@ -908,7 +908,7 @@ describe("loadOpenClawPlugins", () => {
     ] as const;
 
     for (const testCase of cases) {
-      const registry = loadOpenClawPlugins({
+      const registry = loadJARVISPlugins({
         cache: false,
         workspaceDir: cachedBundledTelegramDir,
         config: testCase.config,
@@ -920,7 +920,7 @@ describe("loadOpenClawPlugins", () => {
   it("preserves package.json metadata for bundled memory plugins", () => {
     const registry = loadBundledMemoryPluginRegistry({
       packageMeta: {
-        name: "@openclaw/memory-core",
+        name: "@jarvis/memory-core",
         version: "1.2.3",
         description: "Memory plugin package",
       },
@@ -951,7 +951,7 @@ describe("loadOpenClawPlugins", () => {
 };`,
           });
 
-          const registry = loadOpenClawPlugins({
+          const registry = loadJARVISPlugins({
             cache: false,
             workspaceDir: plugin.dir,
             config: {
@@ -984,7 +984,7 @@ describe("loadOpenClawPlugins", () => {
 module.exports = { id: "skipped-scoped-only", register() { throw new Error("skipped plugin should not load"); } };`,
           });
 
-          const registry = loadOpenClawPlugins({
+          const registry = loadJARVISPlugins({
             cache: false,
             config: {
               plugins: {
@@ -1022,12 +1022,12 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
             },
           };
 
-          const full = loadOpenClawPlugins(options);
-          const scoped = loadOpenClawPlugins({
+          const full = loadJARVISPlugins(options);
+          const scoped = loadJARVISPlugins({
             ...options,
             onlyPluginIds: ["allowed-cache-scope"],
           });
-          const scopedAgain = loadOpenClawPlugins({
+          const scopedAgain = loadJARVISPlugins({
             ...options,
             onlyPluginIds: ["allowed-cache-scope"],
           });
@@ -1054,7 +1054,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
           setActivePluginRegistry(previousRegistry, "existing-registry");
           resetGlobalHookRunner();
 
-          const scoped = loadOpenClawPlugins({
+          const scoped = loadJARVISPlugins({
             cache: false,
             activate: false,
             workspaceDir: plugin.dir,
@@ -1101,7 +1101,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 
     clearPluginCommands();
 
-    const scoped = loadOpenClawPlugins({
+    const scoped = loadJARVISPlugins({
       cache: false,
       activate: false,
       workspaceDir: plugin.dir,
@@ -1118,7 +1118,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
     expect(scoped.commands.map((entry) => entry.command.name)).toEqual(["pair"]);
     expect(getPluginCommandSpecs("telegram")).toEqual([]);
 
-    const active = loadOpenClawPlugins({
+    const active = loadJARVISPlugins({
       cache: false,
       workspaceDir: plugin.dir,
       config: {
@@ -1143,10 +1143,10 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
   });
 
   it("throws when activate:false is used without cache:false", () => {
-    expect(() => loadOpenClawPlugins({ activate: false })).toThrow(
+    expect(() => loadJARVISPlugins({ activate: false })).toThrow(
       "activate:false requires cache:false",
     );
-    expect(() => loadOpenClawPlugins({ activate: false, cache: true })).toThrow(
+    expect(() => loadJARVISPlugins({ activate: false, cache: true })).toThrow(
       "activate:false requires cache:false",
     );
   });
@@ -1169,13 +1169,13 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
       },
     };
 
-    const first = loadOpenClawPlugins(options);
+    const first = loadJARVISPlugins(options);
     expect(getGlobalHookRunner()).not.toBeNull();
 
     resetGlobalHookRunner();
     expect(getGlobalHookRunner()).toBeNull();
 
-    const second = loadOpenClawPlugins(options);
+    const second = loadJARVISPlugins(options);
     expect(second).toBe(first);
     expect(getGlobalHookRunner()).not.toBeNull();
 
@@ -1217,7 +1217,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
           expectedFirstSource: pluginA.file,
           expectedSecondSource: pluginB.file,
           loadFirst: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               env: {
                 ...process.env,
@@ -1225,7 +1225,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
               },
             }),
           loadSecond: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               env: {
                 ...process.env,
@@ -1274,7 +1274,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
           expectedFirstSource: pluginA.file,
           expectedSecondSource: pluginB.file,
           loadFirst: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               env: {
                 ...process.env,
@@ -1285,7 +1285,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
               },
             }),
           loadSecond: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               env: {
                 ...process.env,
@@ -1314,10 +1314,10 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
       name: "does not reuse cached registries when env-resolved install paths change",
       setup: () => {
         useNoBundledPlugins();
-        const openclawHome = makeTempDir();
+        const jarvisHome = makeTempDir();
         const ignoredHome = makeTempDir();
         const stateDir = makeTempDir();
-        const pluginDir = path.join(openclawHome, "plugins", "tracked-install-cache");
+        const pluginDir = path.join(jarvisHome, "plugins", "tracked-install-cache");
         mkdirSafe(pluginDir);
         const plugin = writePlugin({
           id: "tracked-install-cache",
@@ -1345,11 +1345,11 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         const secondHome = makeTempDir();
         return {
           loadFirst: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               env: {
                 ...process.env,
-                OPENCLAW_HOME: openclawHome,
+                OPENCLAW_HOME: jarvisHome,
                 HOME: ignoredHome,
                 OPENCLAW_STATE_DIR: stateDir,
                 CLAWDBOT_STATE_DIR: undefined,
@@ -1357,7 +1357,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
               },
             }),
           loadVariant: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               env: {
                 ...process.env,
@@ -1394,9 +1394,9 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         };
 
         return {
-          loadFirst: () => loadOpenClawPlugins(options),
+          loadFirst: () => loadJARVISPlugins(options),
           loadVariant: () =>
-            loadOpenClawPlugins({
+            loadJARVISPlugins({
               ...options,
               runtimeOptions: {
                 allowGatewaySubagentBinding: true,
@@ -1421,7 +1421,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
     );
 
     const loadWithStateDir = (stateDir: string) =>
-      loadOpenClawPlugins({
+      loadJARVISPlugins({
         env: {
           ...process.env,
           OPENCLAW_STATE_DIR: stateDir,
@@ -1461,7 +1461,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
       body: `module.exports = { id: "tilde-bundled", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       env: {
         ...process.env,
         HOME: homeDir,
@@ -1485,32 +1485,32 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 
   it("prefers OPENCLAW_HOME over HOME for env-expanded load paths", () => {
     const ignoredHome = makeTempDir();
-    const openclawHome = makeTempDir();
+    const jarvisHome = makeTempDir();
     const stateDir = makeTempDir();
     const bundledDir = makeTempDir();
     const plugin = writePlugin({
-      id: "openclaw-home-demo",
-      dir: path.join(openclawHome, "plugins", "openclaw-home-demo"),
+      id: "jarvis-home-demo",
+      dir: path.join(jarvisHome, "plugins", "jarvis-home-demo"),
       filename: "index.cjs",
-      body: `module.exports = { id: "openclaw-home-demo", register() {} };`,
+      body: `module.exports = { id: "jarvis-home-demo", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       env: {
         ...process.env,
         HOME: ignoredHome,
-        OPENCLAW_HOME: openclawHome,
+        OPENCLAW_HOME: jarvisHome,
         OPENCLAW_STATE_DIR: stateDir,
         OPENCLAW_BUNDLED_PLUGINS_DIR: bundledDir,
       },
       config: {
         plugins: {
-          allow: ["openclaw-home-demo"],
+          allow: ["jarvis-home-demo"],
           entries: {
-            "openclaw-home-demo": { enabled: true },
+            "jarvis-home-demo": { enabled: true },
           },
           load: {
-            paths: ["~/plugins/openclaw-home-demo"],
+            paths: ["~/plugins/jarvis-home-demo"],
           },
         },
       },
@@ -1518,7 +1518,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 
     expect(
       fs.realpathSync(
-        registry.plugins.find((entry) => entry.id === "openclaw-home-demo")?.source ?? "",
+        registry.plugins.find((entry) => entry.id === "jarvis-home-demo")?.source ?? "",
       ),
     ).toBe(fs.realpathSync(plugin.file));
   });
@@ -1646,7 +1646,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
     }
   });
 } };`,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const channel = registry.channels.find((entry) => entry.plugin.id === "demo");
           expect(channel).toBeDefined();
         },
@@ -1692,7 +1692,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
     }
   });
 } };`,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expect(registry.channels.filter((entry) => entry.plugin.id === "demo")).toHaveLength(1);
           expect(
             registry.diagnostics.some(
@@ -1710,7 +1710,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         body: `module.exports = { id: "context-engine-core-collision", register(api) {
   api.registerContextEngine("legacy", () => ({}));
 } };`,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expect(
             registry.diagnostics.some(
               (diag) =>
@@ -1727,7 +1727,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         body: `module.exports = { id: "cli-missing-metadata", register(api) {
   api.registerCli(() => {});
 } };`,
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expect(registry.cliRegistrars).toHaveLength(0);
           expect(
             registry.diagnostics.some(
@@ -1818,7 +1818,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         buildBody: (ownerId: string) => `module.exports = { id: "${ownerId}", register(api) {
   api.registerHook("gateway:startup", () => {}, { name: "shared-hook" });
 } };`,
-        selectCount: (registry: ReturnType<typeof loadOpenClawPlugins>) =>
+        selectCount: (registry: ReturnType<typeof loadJARVISPlugins>) =>
           registry.hooks.filter((entry) => entry.entry.hook.name === "shared-hook").length,
         duplicateMessage: "hook already registered: shared-hook (hook-owner-a)",
       },
@@ -1829,7 +1829,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         buildBody: (ownerId: string) => `module.exports = { id: "${ownerId}", register(api) {
   api.registerService({ id: "shared-service", start() {} });
 } };`,
-        selectCount: (registry: ReturnType<typeof loadOpenClawPlugins>) =>
+        selectCount: (registry: ReturnType<typeof loadJARVISPlugins>) =>
           registry.services.filter((entry) => entry.service.id === "shared-service").length,
         duplicateMessage: "service already registered: shared-service (service-owner-a)",
       },
@@ -1851,10 +1851,10 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
         buildBody: (ownerId: string) => `module.exports = { id: "${ownerId}", register(api) {
   api.registerCli(() => {}, { commands: ["shared-cli"] });
 } };`,
-        selectCount: (registry: ReturnType<typeof loadOpenClawPlugins>) =>
+        selectCount: (registry: ReturnType<typeof loadJARVISPlugins>) =>
           registry.cliRegistrars.length,
         duplicateMessage: "cli command already registered: shared-cli (cli-owner-a)",
-        assertPrimaryOwner: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assertPrimaryOwner: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expect(registry.cliRegistrars[0]?.pluginId).toBe("cli-owner-a");
         },
       },
@@ -1963,7 +1963,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 } };`,
           }),
         ],
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           expect(
             registry.httpRoutes.find((entry) => entry.pluginId === "http-route-missing-auth"),
           ).toBeUndefined();
@@ -1986,7 +1986,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 } };`,
           }),
         ],
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const routes = registry.httpRoutes.filter(
             (entry) => entry.pluginId === "http-route-replace-self",
           );
@@ -2013,7 +2013,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 } };`,
           }),
         ],
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const route = registry.httpRoutes.find((entry) => entry.path === "/demo");
           expect(route?.pluginId).toBe("http-route-owner-a");
           expect(
@@ -2035,7 +2035,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 } };`,
           }),
         ],
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const routes = registry.httpRoutes.filter(
             (entry) => entry.pluginId === "http-route-overlap",
           );
@@ -2060,7 +2060,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
 } };`,
           }),
         ],
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const routes = registry.httpRoutes.filter(
             (entry) => entry.pluginId === "http-route-overlap-same-auth",
           );
@@ -2092,7 +2092,7 @@ module.exports = { id: "skipped-scoped-only", register() { throw new Error("skip
       body: `module.exports = { id: "config-disable", register() {} };`,
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       config: {
         plugins: {
@@ -2140,7 +2140,7 @@ module.exports = {
 };`,
     });
     fs.writeFileSync(
-      path.join(plugin.dir, "openclaw.plugin.json"),
+      path.join(plugin.dir, "jarvis.plugin.json"),
       JSON.stringify(
         {
           id: "lazy-channel",
@@ -2162,7 +2162,7 @@ module.exports = {
       },
     };
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       config,
     });
@@ -2171,7 +2171,7 @@ module.exports = {
     expect(registry.channelSetups).toHaveLength(0);
     expect(registry.plugins.find((entry) => entry.id === "lazy-channel")?.status).toBe("disabled");
 
-    const setupRegistry = loadOpenClawPlugins({
+    const setupRegistry = loadJARVISPlugins({
       cache: false,
       config,
       includeSetupOnlyChannelPlugins: true,
@@ -2191,13 +2191,13 @@ module.exports = {
       fixture: {
         id: "setup-entry-test",
         label: "Setup Entry Test",
-        packageName: "@openclaw/setup-entry-test",
+        packageName: "@jarvis/setup-entry-test",
         fullBlurb: "full entry should not run in setup-only mode",
         setupBlurb: "setup entry",
         configured: false,
       },
       load: ({ pluginDir }: { pluginDir: string }) =>
-        loadOpenClawPlugins({
+        loadJARVISPlugins({
           cache: false,
           config: {
             plugins: {
@@ -2219,13 +2219,13 @@ module.exports = {
       fixture: {
         id: "setup-runtime-test",
         label: "Setup Runtime Test",
-        packageName: "@openclaw/setup-runtime-test",
+        packageName: "@jarvis/setup-runtime-test",
         fullBlurb: "full entry should not run while unconfigured",
         setupBlurb: "setup runtime",
         configured: false,
       },
       load: ({ pluginDir }: { pluginDir: string }) =>
-        loadOpenClawPlugins({
+        loadJARVISPlugins({
           cache: false,
           config: {
             plugins: {
@@ -2243,14 +2243,14 @@ module.exports = {
       fixture: {
         id: "setup-runtime-preferred-test",
         label: "Setup Runtime Preferred Test",
-        packageName: "@openclaw/setup-runtime-preferred-test",
+        packageName: "@jarvis/setup-runtime-preferred-test",
         fullBlurb: "full entry should be deferred while startup is still cold",
         setupBlurb: "setup runtime preferred",
         configured: true,
         startupDeferConfiguredChannelFullLoadUntilAfterListen: true,
       },
       load: ({ pluginDir }: { pluginDir: string }) =>
-        loadOpenClawPlugins({
+        loadJARVISPlugins({
           cache: false,
           preferSetupRuntimeForChannelPlugins: true,
           config: {
@@ -2275,13 +2275,13 @@ module.exports = {
       fixture: {
         id: "setup-runtime-not-preferred-test",
         label: "Setup Runtime Not Preferred Test",
-        packageName: "@openclaw/setup-runtime-not-preferred-test",
+        packageName: "@jarvis/setup-runtime-not-preferred-test",
         fullBlurb: "full entry should still load without explicit startup opt-in",
         setupBlurb: "setup runtime not preferred",
         configured: true,
       },
       load: ({ pluginDir }: { pluginDir: string }) =>
-        loadOpenClawPlugins({
+        loadJARVISPlugins({
           cache: false,
           preferSetupRuntimeForChannelPlugins: true,
           config: {
@@ -2442,7 +2442,7 @@ module.exports = {
             body: `module.exports = { id: "memory-b", kind: "memory", register() {} };`,
           });
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             config: {
               plugins: {
@@ -2452,7 +2452,7 @@ module.exports = {
             },
           });
         },
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const a = registry.plugins.find((entry) => entry.id === "memory-a");
           const b = registry.plugins.find((entry) => entry.id === "memory-b");
           expect(b?.status).toBe("loaded");
@@ -2480,7 +2480,7 @@ module.exports = {
             body: `module.exports = { id: "memory-b", kind: "memory", register() {} };`,
           });
           fs.writeFileSync(
-            path.join(memoryADir, "openclaw.plugin.json"),
+            path.join(memoryADir, "jarvis.plugin.json"),
             JSON.stringify(
               {
                 id: "memory-a",
@@ -2493,7 +2493,7 @@ module.exports = {
             "utf-8",
           );
           fs.writeFileSync(
-            path.join(memoryBDir, "openclaw.plugin.json"),
+            path.join(memoryBDir, "jarvis.plugin.json"),
             JSON.stringify(
               {
                 id: "memory-b",
@@ -2507,7 +2507,7 @@ module.exports = {
           );
           process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             config: {
               plugins: {
@@ -2521,7 +2521,7 @@ module.exports = {
             },
           });
         },
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const a = registry.plugins.find((entry) => entry.id === "memory-a");
           const b = registry.plugins.find((entry) => entry.id === "memory-b");
           expect(a?.status).toBe("disabled");
@@ -2538,7 +2538,7 @@ module.exports = {
             body: `module.exports = { id: "memory-off", kind: "memory", register() {} };`,
           });
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             config: {
               plugins: {
@@ -2548,7 +2548,7 @@ module.exports = {
             },
           });
         },
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const entry = registry.plugins.find((item) => item.id === "memory-off");
           expect(entry?.status).toBe("disabled");
         },
@@ -2582,7 +2582,7 @@ module.exports = {
             body: `module.exports = { id: "shadow", register() {} };`,
           });
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             config: {
               plugins: {
@@ -2622,7 +2622,7 @@ module.exports = {
               filename: "index.cjs",
             });
 
-            return loadOpenClawPlugins({
+            return loadJARVISPlugins({
               cache: false,
               config: {
                 plugins: {
@@ -2664,7 +2664,7 @@ module.exports = {
               filename: "index.cjs",
             });
 
-            return loadOpenClawPlugins({
+            return loadJARVISPlugins({
               cache: false,
               config: {
                 plugins: {
@@ -2737,7 +2737,7 @@ module.exports = {
       };
 
       for (let index = 0; index < scenario.loads; index += 1) {
-        loadOpenClawPlugins(options);
+        loadJARVISPlugins(options);
       }
 
       const openAllowWarnings = warnings.filter((msg) => msg.includes("plugins.allow is empty"));
@@ -2759,7 +2759,7 @@ module.exports = {
           const workspaceDir = makeTempDir();
           const workspaceExtDir = path.join(
             workspaceDir,
-            ".openclaw",
+            ".jarvis",
             "extensions",
             "workspace-helper",
           );
@@ -2771,7 +2771,7 @@ module.exports = {
             filename: "index.cjs",
           });
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             workspaceDir,
             config: {
@@ -2781,7 +2781,7 @@ module.exports = {
             },
           });
         },
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const workspacePlugin = registry.plugins.find((entry) => entry.id === "workspace-helper");
           expect(workspacePlugin?.origin).toBe("workspace");
           expect(workspacePlugin?.status).toBe("disabled");
@@ -2795,7 +2795,7 @@ module.exports = {
           const workspaceDir = makeTempDir();
           const workspaceExtDir = path.join(
             workspaceDir,
-            ".openclaw",
+            ".jarvis",
             "extensions",
             "workspace-helper",
           );
@@ -2807,7 +2807,7 @@ module.exports = {
             filename: "index.cjs",
           });
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             workspaceDir,
             config: {
@@ -2818,7 +2818,7 @@ module.exports = {
             },
           });
         },
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const workspacePlugin = registry.plugins.find((entry) => entry.id === "workspace-helper");
           expect(workspacePlugin?.origin).toBe("workspace");
           expect(workspacePlugin?.status).toBe("loaded");
@@ -2838,7 +2838,7 @@ module.exports = {
           process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
 
           const workspaceDir = makeTempDir();
-          const workspaceExtDir = path.join(workspaceDir, ".openclaw", "extensions", "shadowed");
+          const workspaceExtDir = path.join(workspaceDir, ".jarvis", "extensions", "shadowed");
           mkdirSafe(workspaceExtDir);
           writePlugin({
             id: "shadowed",
@@ -2847,7 +2847,7 @@ module.exports = {
             filename: "index.cjs",
           });
 
-          return loadOpenClawPlugins({
+          return loadJARVISPlugins({
             cache: false,
             workspaceDir,
             config: {
@@ -2861,7 +2861,7 @@ module.exports = {
             },
           });
         },
-        assert: (registry: ReturnType<typeof loadOpenClawPlugins>) => {
+        assert: (registry: ReturnType<typeof loadJARVISPlugins>) => {
           const entries = registry.plugins.filter((entry) => entry.id === "shadowed");
           const loaded = entries.find((entry) => entry.status === "loaded");
           const overridden = entries.find((entry) => entry.status === "disabled");
@@ -2887,7 +2887,7 @@ module.exports = {
       filename: "index.cjs",
     });
     fs.writeFileSync(
-      path.join(plugin.dir, "openclaw.plugin.json"),
+      path.join(plugin.dir, "jarvis.plugin.json"),
       JSON.stringify(
         {
           id: "profile-aware",
@@ -2901,7 +2901,7 @@ module.exports = {
     );
     process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       workspaceDir: bundledDir,
       config: {
@@ -2929,7 +2929,7 @@ module.exports = {
       filename: "unscoped.cjs",
     });
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       config: {
         plugins: {
@@ -2964,7 +2964,7 @@ module.exports = {
             });
 
             const warnings: string[] = [];
-            const registry = loadOpenClawPlugins({
+            const registry = loadJARVISPlugins({
               cache: false,
               logger: createWarningLogger(warnings),
               config: {
@@ -2983,7 +2983,7 @@ module.exports = {
         loadRegistry: () => {
           const { plugin, env } = createEnvResolvedPluginFixture("tracked-load-path");
           const warnings: string[] = [];
-          const registry = loadOpenClawPlugins({
+          const registry = loadJARVISPlugins({
             cache: false,
             logger: createWarningLogger(warnings),
             env,
@@ -3009,7 +3009,7 @@ module.exports = {
         loadRegistry: () => {
           const { plugin, env } = createEnvResolvedPluginFixture("tracked-install-path");
           const warnings: string[] = [];
-          const registry = loadOpenClawPlugins({
+          const registry = loadJARVISPlugins({
             cache: false,
             logger: createWarningLogger(warnings),
             env,
@@ -3114,7 +3114,7 @@ module.exports = {
     }
 
     process.env.OPENCLAW_BUNDLED_PLUGINS_DIR = bundledDir;
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       workspaceDir: bundledDir,
       config: {
@@ -3178,7 +3178,7 @@ module.exports = {
       filename: "legacy-root-import.cjs",
       body: `module.exports = {
   id: "legacy-root-import",
-  configSchema: (require("openclaw/plugin-sdk").emptyPluginConfigSchema)(),
+  configSchema: (require("jarvis/plugin-sdk").emptyPluginConfigSchema)(),
   register() {},
 };`,
     });
@@ -3187,8 +3187,8 @@ module.exports = {
       path.join(process.cwd(), "src", "plugins", "loader.ts"),
     ).href;
     const script = `
-      import { loadOpenClawPlugins } from ${JSON.stringify(loaderModuleUrl)};
-      const registry = loadOpenClawPlugins({
+      import { loadJARVISPlugins } from ${JSON.stringify(loaderModuleUrl)};
+      const registry = loadJARVISPlugins({
         cache: false,
         workspaceDir: ${JSON.stringify(plugin.dir)},
         config: {
@@ -3280,8 +3280,8 @@ module.exports = {
     {
       name: "resolves plugin-sdk alias from package root when loader runs from transpiler cache path",
       buildFixture: () => createPluginSdkAliasFixture(),
-      modulePath: () => "/tmp/tsx-cache/openclaw-loader.js",
-      argv1: (root: string) => path.join(root, "openclaw.mjs"),
+      modulePath: () => "/tmp/tsx-cache/jarvis-loader.js",
+      argv1: (root: string) => path.join(root, "jarvis.mjs"),
       srcFile: "index.ts",
       distFile: "index.js",
       env: { NODE_ENV: undefined },
@@ -3403,7 +3403,7 @@ export const runtimeValue = helperValue;`,
       "utf-8",
     );
 
-    const registry = loadOpenClawPlugins({
+    const registry = loadJARVISPlugins({
       cache: false,
       workspaceDir: plugin.dir,
       config: {
@@ -3426,8 +3426,8 @@ export const runtimeValue = helperValue;`,
     },
     {
       name: "resolves plugin runtime module from package root when loader runs from transpiler cache path",
-      modulePath: () => "/tmp/tsx-cache/openclaw-loader.js",
-      argv1: (root: string) => path.join(root, "openclaw.mjs"),
+      modulePath: () => "/tmp/tsx-cache/jarvis-loader.js",
+      argv1: (root: string) => path.join(root, "jarvis.mjs"),
       env: { NODE_ENV: undefined },
       expected: "src" as const,
     },

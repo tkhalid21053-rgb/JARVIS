@@ -1,10 +1,10 @@
-import { collectTelegramUnmentionedGroupIds } from "openclaw/plugin-sdk/telegram";
-import { telegramMessageActions } from "openclaw/plugin-sdk/telegram";
+import { collectTelegramUnmentionedGroupIds } from "jarvis/plugin-sdk/telegram";
+import { telegramMessageActions } from "jarvis/plugin-sdk/telegram";
 import {
   setTelegramThreadBindingIdleTimeoutBySessionKey,
   setTelegramThreadBindingMaxAgeBySessionKey,
-} from "openclaw/plugin-sdk/telegram";
-import { resolveTelegramToken } from "openclaw/plugin-sdk/telegram";
+} from "jarvis/plugin-sdk/telegram";
+import { resolveTelegramToken } from "jarvis/plugin-sdk/telegram";
 import {
   createLazyRuntimeMethodBinder,
   createLazyRuntimeSurface,

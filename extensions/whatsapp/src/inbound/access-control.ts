@@ -1,17 +1,17 @@
-import { createChannelPairingChallengeIssuer } from "openclaw/plugin-sdk/channel-pairing";
-import { loadConfig } from "openclaw/plugin-sdk/config-runtime";
+import { createChannelPairingChallengeIssuer } from "jarvis/plugin-sdk/channel-pairing";
+import { loadConfig } from "jarvis/plugin-sdk/config-runtime";
 import {
   resolveOpenProviderRuntimeGroupPolicy,
   resolveDefaultGroupPolicy,
   warnMissingProviderGroupPolicyFallbackOnce,
-} from "openclaw/plugin-sdk/config-runtime";
-import { upsertChannelPairingRequest } from "openclaw/plugin-sdk/conversation-runtime";
-import { logVerbose } from "openclaw/plugin-sdk/runtime-env";
+} from "jarvis/plugin-sdk/config-runtime";
+import { upsertChannelPairingRequest } from "jarvis/plugin-sdk/conversation-runtime";
+import { logVerbose } from "jarvis/plugin-sdk/runtime-env";
 import {
   readStoreAllowFromForDmPolicy,
   resolveDmGroupAccessWithLists,
-} from "openclaw/plugin-sdk/security-runtime";
-import { isSelfChatMode, normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "jarvis/plugin-sdk/security-runtime";
+import { isSelfChatMode, normalizeE164 } from "jarvis/plugin-sdk/text-runtime";
 import { resolveWhatsAppAccount } from "../accounts.js";
 
 export type InboundAccessControlResult = {

@@ -1,11 +1,11 @@
-import { createHybridChannelConfigAdapter } from "openclaw/plugin-sdk/channel-config-helpers";
+import { createHybridChannelConfigAdapter } from "jarvis/plugin-sdk/channel-config-helpers";
 import {
   createRuntimeOutboundDelegates,
   type ChannelAccountSnapshot,
   type ChannelPlugin,
-} from "openclaw/plugin-sdk/channel-runtime";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import { createLazyRuntimeModule } from "openclaw/plugin-sdk/lazy-runtime";
+} from "jarvis/plugin-sdk/channel-runtime";
+import type { JARVISConfig } from "jarvis/plugin-sdk/config-runtime";
+import { createLazyRuntimeModule } from "jarvis/plugin-sdk/lazy-runtime";
 import { tlonChannelConfigSchema } from "./config-schema.js";
 import { resolveTlonOutboundSessionRoute } from "./session-route.js";
 import {
@@ -45,8 +45,8 @@ const tlonSetupWizardProxy = createTlonSetupWizardBase({
 
 const tlonConfigAdapter = createHybridChannelConfigAdapter({
   sectionKey: TLON_CHANNEL_ID,
-  listAccountIds: (cfg: OpenClawConfig) => listTlonAccountIds(cfg),
-  resolveAccount: (cfg: OpenClawConfig, accountId?: string | null) =>
+  listAccountIds: (cfg: JARVISConfig) => listTlonAccountIds(cfg),
+  resolveAccount: (cfg: JARVISConfig, accountId?: string | null) =>
     resolveTlonAccount(cfg, accountId ?? undefined),
   defaultAccountId: () => "default",
   clearBaseFields: ["ship", "code", "url", "name"],

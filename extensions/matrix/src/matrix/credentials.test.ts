@@ -23,7 +23,7 @@ describe("matrix credentials paths", () => {
   });
 
   it("falls back to OPENCLAW_STATE_DIR when runtime is not initialized", () => {
-    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-creds-"));
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-creds-"));
     process.env.OPENCLAW_STATE_DIR = stateDir;
 
     expect(resolveMatrixCredentialsDir(process.env)).toBe(
@@ -32,8 +32,8 @@ describe("matrix credentials paths", () => {
   });
 
   it("prefers runtime state dir when runtime is initialized", () => {
-    const runtimeStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-runtime-"));
-    const envStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-env-"));
+    const runtimeStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-runtime-"));
+    const envStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-env-"));
     process.env.OPENCLAW_STATE_DIR = envStateDir;
 
     setMatrixRuntime({
@@ -48,9 +48,9 @@ describe("matrix credentials paths", () => {
   });
 
   it("prefers explicit stateDir argument over runtime/env", () => {
-    const explicitStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-explicit-"));
-    const runtimeStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-runtime-"));
-    process.env.OPENCLAW_STATE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-env-"));
+    const explicitStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-explicit-"));
+    const runtimeStateDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-runtime-"));
+    process.env.OPENCLAW_STATE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-env-"));
 
     setMatrixRuntime({
       state: {
@@ -64,7 +64,7 @@ describe("matrix credentials paths", () => {
   });
 
   it("returns null without throwing when credentials are missing and runtime is absent", () => {
-    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-matrix-creds-missing-"));
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-matrix-creds-missing-"));
     process.env.OPENCLAW_STATE_DIR = stateDir;
 
     expect(() => loadMatrixCredentials(process.env)).not.toThrow();

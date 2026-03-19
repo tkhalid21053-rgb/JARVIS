@@ -109,7 +109,7 @@ func getMaterializedPiRuntimeDir() (string, error) {
 	if err != nil {
 		cacheDir = os.TempDir()
 	}
-	return filepath.Join(cacheDir, "openclaw", "docs-i18n", "pi-runtime", getMaterializedPiPackageVersion()), nil
+	return filepath.Join(cacheDir, "jarvis", "docs-i18n", "pi-runtime", getMaterializedPiPackageVersion()), nil
 }
 
 func getMaterializedPiPackageVersion() string {

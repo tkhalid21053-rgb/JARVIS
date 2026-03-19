@@ -1,8 +1,8 @@
 import path from "node:path";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import { MediaFetchError } from "openclaw/plugin-sdk/media-runtime";
-import { resetInboundDedupe } from "openclaw/plugin-sdk/reply-runtime";
-import type { GetReplyOptions, MsgContext } from "openclaw/plugin-sdk/reply-runtime";
+import type { JARVISConfig } from "jarvis/plugin-sdk/config-runtime";
+import { MediaFetchError } from "jarvis/plugin-sdk/media-runtime";
+import { resetInboundDedupe } from "jarvis/plugin-sdk/reply-runtime";
+import type { GetReplyOptions, MsgContext } from "jarvis/plugin-sdk/reply-runtime";
 import { beforeEach, vi, type Mock } from "vitest";
 import type { TelegramBotDeps } from "./bot-deps.js";
 
@@ -10,9 +10,9 @@ type TelegramBotRuntimeForTest = NonNullable<
   Parameters<typeof import("./bot.js").setTelegramBotRuntimeForTest>[0]
 >;
 type DispatchReplyWithBufferedBlockDispatcherFn =
-  typeof import("openclaw/plugin-sdk/reply-runtime").dispatchReplyWithBufferedBlockDispatcher;
+  typeof import("jarvis/plugin-sdk/reply-runtime").dispatchReplyWithBufferedBlockDispatcher;
 type DispatchReplyHarnessParams = Parameters<DispatchReplyWithBufferedBlockDispatcherFn>[0];
-type FetchRemoteMediaFn = typeof import("openclaw/plugin-sdk/media-runtime").fetchRemoteMedia;
+type FetchRemoteMediaFn = typeof import("jarvis/plugin-sdk/media-runtime").fetchRemoteMedia;
 
 export const useSpy: Mock = vi.fn();
 export const middlewareUseSpy: Mock = vi.fn();
@@ -147,7 +147,7 @@ export const telegramBotDepsForTest: TelegramBotDeps = {
   loadConfig: (() =>
     ({
       channels: { telegram: { dmPolicy: "open", allowFrom: ["*"] } },
-    }) as OpenClawConfig) as TelegramBotDeps["loadConfig"],
+    }) as JARVISConfig) as TelegramBotDeps["loadConfig"],
   resolveStorePath: vi.fn(
     (storePath?: string) => storePath ?? "/tmp/telegram-media-sessions.json",
   ) as TelegramBotDeps["resolveStorePath"],
@@ -177,8 +177,8 @@ vi.doMock("undici", async (importOriginal) => {
   };
 });
 
-vi.doMock("openclaw/plugin-sdk/media-runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/media-runtime")>();
+vi.doMock("jarvis/plugin-sdk/media-runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jarvis/plugin-sdk/media-runtime")>();
   const mockModule = Object.create(null) as Record<string, unknown>;
   Object.defineProperties(mockModule, Object.getOwnPropertyDescriptors(actual));
   Object.defineProperty(mockModule, "fetchRemoteMedia", {
@@ -196,8 +196,8 @@ vi.doMock("openclaw/plugin-sdk/media-runtime", async (importOriginal) => {
   return mockModule;
 });
 
-vi.doMock("openclaw/plugin-sdk/config-runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/config-runtime")>();
+vi.doMock("jarvis/plugin-sdk/config-runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jarvis/plugin-sdk/config-runtime")>();
   return {
     ...actual,
     loadConfig: telegramBotDepsForTest.loadConfig,
@@ -205,8 +205,8 @@ vi.doMock("openclaw/plugin-sdk/config-runtime", async (importOriginal) => {
   };
 });
 
-vi.doMock("openclaw/plugin-sdk/agent-runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/agent-runtime")>();
+vi.doMock("jarvis/plugin-sdk/agent-runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jarvis/plugin-sdk/agent-runtime")>();
   return {
     ...actual,
     findModelInCatalog: vi.fn(() => undefined),
@@ -219,8 +219,8 @@ vi.doMock("openclaw/plugin-sdk/agent-runtime", async (importOriginal) => {
   };
 });
 
-vi.doMock("openclaw/plugin-sdk/conversation-runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/conversation-runtime")>();
+vi.doMock("jarvis/plugin-sdk/conversation-runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jarvis/plugin-sdk/conversation-runtime")>();
   return {
     ...actual,
     readChannelAllowFromStore: telegramBotDepsForTest.readChannelAllowFromStore,
@@ -231,8 +231,8 @@ vi.doMock("openclaw/plugin-sdk/conversation-runtime", async (importOriginal) => 
   };
 });
 
-vi.doMock("openclaw/plugin-sdk/reply-runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("openclaw/plugin-sdk/reply-runtime")>();
+vi.doMock("jarvis/plugin-sdk/reply-runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("jarvis/plugin-sdk/reply-runtime")>();
   return {
     ...actual,
     getReplyFromConfig: mediaHarnessReplySpy,

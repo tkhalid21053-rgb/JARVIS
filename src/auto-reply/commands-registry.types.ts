@@ -1,4 +1,4 @@
-import type { OpenClawConfig } from "../config/types.js";
+import type { JARVISConfig } from "../config/types.js";
 
 export type CommandScope = "text" | "native" | "both";
 
@@ -14,7 +14,7 @@ export type CommandCategory =
 export type CommandArgType = "string" | "number" | "boolean";
 
 export type CommandArgChoiceContext = {
-  cfg?: OpenClawConfig;
+  cfg?: JARVISConfig;
   provider?: string;
   model?: string;
   command: ChatCommandDefinition;
@@ -81,7 +81,7 @@ export type CommandDetection = {
 };
 
 export type ShouldHandleTextCommandsParams = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   surface: string;
   commandSource?: "text" | "native";
 };

@@ -11,10 +11,10 @@ import {
   promptSingleChannelSecretInput,
   type ChannelSetupDmPolicy,
   type ChannelSetupWizard,
-  type OpenClawConfig,
+  type JARVISConfig,
   type SecretInput,
   type WizardPrompter,
-} from "openclaw/plugin-sdk/setup";
+} from "jarvis/plugin-sdk/setup";
 import { listMatrixDirectoryGroupsLive } from "./directory-live.js";
 import { resolveMatrixAccount } from "./matrix/accounts.js";
 import { ensureMatrixSdkInstalled, isMatrixSdkAvailable } from "./matrix/deps.js";
@@ -399,7 +399,7 @@ export const matrixSetupWizard: ChannelSetupWizard = {
     const deviceName = String(
       await prompter.text({
         message: "Matrix device name (optional)",
-        initialValue: existing.deviceName ?? "OpenClaw Gateway",
+        initialValue: existing.deviceName ?? "JARVIS Gateway",
       }),
     ).trim();
 

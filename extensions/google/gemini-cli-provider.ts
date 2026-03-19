@@ -1,10 +1,10 @@
 import type {
-  OpenClawPluginApi,
+  JARVISPluginApi,
   ProviderAuthContext,
   ProviderFetchUsageSnapshotContext,
-} from "openclaw/plugin-sdk/plugin-entry";
-import { buildOauthProviderAuthResult } from "openclaw/plugin-sdk/provider-auth";
-import { fetchGeminiUsage } from "openclaw/plugin-sdk/provider-usage";
+} from "jarvis/plugin-sdk/plugin-entry";
+import { buildOauthProviderAuthResult } from "jarvis/plugin-sdk/provider-auth";
+import { fetchGeminiUsage } from "jarvis/plugin-sdk/provider-usage";
 import { isModernGoogleModel, resolveGoogle31ForwardCompatModel } from "./provider-models.js";
 
 const PROVIDER_ID = "google-gemini-cli";
@@ -47,7 +47,7 @@ async function fetchGeminiCliUsage(ctx: ProviderFetchUsageSnapshotContext) {
   return await fetchGeminiUsage(ctx.token, ctx.timeoutMs, ctx.fetchFn, PROVIDER_ID);
 }
 
-export function registerGoogleGeminiCliProvider(api: OpenClawPluginApi) {
+export function registerGoogleGeminiCliProvider(api: JARVISPluginApi) {
   api.registerProvider({
     id: PROVIDER_ID,
     label: PROVIDER_LABEL,

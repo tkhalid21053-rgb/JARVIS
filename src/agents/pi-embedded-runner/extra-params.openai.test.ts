@@ -40,8 +40,8 @@ describe("extra-params: OpenAI attribution", () => {
     });
 
     expect(headers).toEqual({
-      originator: "openclaw",
-      "User-Agent": "openclaw/2026.3.14",
+      originator: "jarvis",
+      "User-Agent": "jarvis/2026.3.14",
     });
   });
 
@@ -60,8 +60,8 @@ describe("extra-params: OpenAI attribution", () => {
     });
 
     expect(headers).toEqual({
-      originator: "openclaw",
-      "User-Agent": "openclaw/2026.3.14",
+      originator: "jarvis",
+      "User-Agent": "jarvis/2026.3.14",
       "X-Custom": "1",
     });
   });
@@ -88,8 +88,8 @@ describe("extra-params: OpenAI attribution", () => {
     });
 
     expect(headers).toEqual({
-      originator: "openclaw",
-      "User-Agent": "openclaw/2026.3.14",
+      originator: "jarvis",
+      "User-Agent": "jarvis/2026.3.14",
     });
   });
 });

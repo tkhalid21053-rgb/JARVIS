@@ -8,9 +8,9 @@ import {
   type ChannelMessageActionName,
   type ChannelMessageToolDiscovery,
   type ChannelMessageToolSchemaContribution,
-} from "openclaw/plugin-sdk/channel-runtime";
-import type { TelegramActionConfig } from "openclaw/plugin-sdk/config-runtime";
-import { extractToolSend } from "openclaw/plugin-sdk/tool-send";
+} from "jarvis/plugin-sdk/channel-runtime";
+import type { TelegramActionConfig } from "jarvis/plugin-sdk/config-runtime";
+import { extractToolSend } from "jarvis/plugin-sdk/tool-send";
 import {
   createTelegramActionGate,
   listEnabledTelegramAccounts,

@@ -10,7 +10,7 @@ import {
   sanitizeHostExecEnv,
   sanitizeSystemRunEnvOverrides,
 } from "./host-env-security.js";
-import { OPENCLAW_CLI_ENV_VALUE } from "./openclaw-exec-env.js";
+import { OPENCLAW_CLI_ENV_VALUE } from "./jarvis-exec-env.js";
 
 function getSystemGitPath() {
   if (process.platform === "win32") {
@@ -291,7 +291,7 @@ describe("shell wrapper exploit regression", () => {
     if (process.platform === "win32" || !fs.existsSync(bashPath)) {
       return;
     }
-    const marker = path.join(os.tmpdir(), `openclaw-ps4-marker-${process.pid}-${Date.now()}`);
+    const marker = path.join(os.tmpdir(), `jarvis-ps4-marker-${process.pid}-${Date.now()}`);
     try {
       fs.unlinkSync(marker);
     } catch {
@@ -330,12 +330,12 @@ describe("git env exploit regression", () => {
     }
 
     const helperDir = fs.mkdtempSync(
-      path.join(os.tmpdir(), `openclaw-git-exec-path-${process.pid}-${Date.now()}-`),
+      path.join(os.tmpdir(), `jarvis-git-exec-path-${process.pid}-${Date.now()}-`),
     );
     const helperPath = path.join(helperDir, "git-remote-https");
     const marker = path.join(
       os.tmpdir(),
-      `openclaw-git-exec-path-marker-${process.pid}-${Date.now()}`,
+      `jarvis-git-exec-path-marker-${process.pid}-${Date.now()}`,
     );
     try {
       clearMarker(marker);
@@ -373,7 +373,7 @@ describe("git env exploit regression", () => {
       return;
     }
 
-    const marker = path.join(os.tmpdir(), `openclaw-git-ssh-command-${process.pid}-${Date.now()}`);
+    const marker = path.join(os.tmpdir(), `jarvis-git-ssh-command-${process.pid}-${Date.now()}`);
     clearMarker(marker);
 
     const target = "ssh://127.0.0.1:1/does-not-matter";

@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/talk-voice";
+export * from "jarvis/plugin-sdk/talk-voice";

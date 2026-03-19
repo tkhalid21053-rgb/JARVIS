@@ -1,8 +1,8 @@
-import { resolveChannelGroupRequireMention } from "openclaw/plugin-sdk/channel-policy";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/core";
+import { resolveChannelGroupRequireMention } from "jarvis/plugin-sdk/channel-policy";
+import type { JARVISConfig } from "jarvis/plugin-sdk/core";
 
 type GoogleChatGroupContext = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId?: string | null;
   groupId?: string | null;
 };

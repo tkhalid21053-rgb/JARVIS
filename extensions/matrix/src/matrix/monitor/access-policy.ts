@@ -97,12 +97,12 @@ export async function enforceMatrixDirectMessageAccess(params: {
       meta: { name: params.senderName },
       buildReplyText: ({ code }) =>
         [
-          "OpenClaw: access not configured.",
+          "JARVIS: access not configured.",
           "",
           `Pairing code: ${code}`,
           "",
           "Ask the bot owner to approve with:",
-          "openclaw pairing approve matrix <code>",
+          "jarvis pairing approve matrix <code>",
         ].join("\n"),
       sendPairingReply: params.sendPairingReply,
       onCreated: () => {

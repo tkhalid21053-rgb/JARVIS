@@ -1,10 +1,10 @@
-import { loadConfig, resolveStorePath } from "openclaw/plugin-sdk/config-runtime";
-import { readChannelAllowFromStore } from "openclaw/plugin-sdk/conversation-runtime";
-import { enqueueSystemEvent } from "openclaw/plugin-sdk/infra-runtime";
+import { loadConfig, resolveStorePath } from "jarvis/plugin-sdk/config-runtime";
+import { readChannelAllowFromStore } from "jarvis/plugin-sdk/conversation-runtime";
+import { enqueueSystemEvent } from "jarvis/plugin-sdk/infra-runtime";
 import {
   dispatchReplyWithBufferedBlockDispatcher,
   listSkillCommandsForAgents,
-} from "openclaw/plugin-sdk/reply-runtime";
+} from "jarvis/plugin-sdk/reply-runtime";
 import { wasSentByBot } from "./sent-message-cache.js";
 
 export type TelegramBotDeps = {

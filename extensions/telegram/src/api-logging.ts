@@ -1,7 +1,7 @@
-import { formatErrorMessage } from "openclaw/plugin-sdk/infra-runtime";
-import { danger } from "openclaw/plugin-sdk/runtime-env";
-import { createSubsystemLogger } from "openclaw/plugin-sdk/runtime-env";
-import type { RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
+import { formatErrorMessage } from "jarvis/plugin-sdk/infra-runtime";
+import { danger } from "jarvis/plugin-sdk/runtime-env";
+import { createSubsystemLogger } from "jarvis/plugin-sdk/runtime-env";
+import type { RuntimeEnv } from "jarvis/plugin-sdk/runtime-env";
 
 export type TelegramApiLogger = (message: string) => void;
 

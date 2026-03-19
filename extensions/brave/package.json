@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/brave-plugin",
+  "name": "@jarvis/brave-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Brave plugin",
+  "description": "JARVIS Brave plugin",
   "type": "module",
-  "openclaw": {
+  "jarvis": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,5 +1,5 @@
 import Testing
-@testable import OpenClaw
+@testable import JARVIS
 
 @Suite struct RootCanvasPresentationTests {
     @Test func quickSetupDoesNotPresentWhenGatewayAlreadyConfigured() {

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/perplexity-plugin",
+  "name": "@jarvis/perplexity-plugin",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Perplexity plugin",
+  "description": "JARVIS Perplexity plugin",
   "type": "module",
-  "openclaw": {
+  "jarvis": {
     "extensions": [
       "./index.ts"
     ]

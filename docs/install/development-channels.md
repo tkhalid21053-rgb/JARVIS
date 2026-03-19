@@ -9,7 +9,7 @@ title: "Development Channels"
 
 # Development channels
 
-OpenClaw ships three update channels:
+JARVIS ships three update channels:
 
 - **stable**: npm dist-tag `latest`. Recommended for most users.
 - **beta**: npm dist-tag `beta` (builds under test).
@@ -23,9 +23,9 @@ without changing the version number -- dist-tags are the source of truth for npm
 ## Switching channels
 
 ```bash
-openclaw update --channel stable
-openclaw update --channel beta
-openclaw update --channel dev
+jarvis update --channel stable
+jarvis update --channel beta
+jarvis update --channel dev
 ```
 
 `--channel` persists your choice in config (`update.channel`) and aligns the
@@ -33,7 +33,7 @@ install method:
 
 - **`stable`/`beta`** (package installs): updates via the matching npm dist-tag.
 - **`stable`/`beta`** (git installs): checks out the latest matching git tag.
-- **`dev`**: ensures a git checkout (default `~/openclaw`, override with
+- **`dev`**: ensures a git checkout (default `~/jarvis`, override with
   `OPENCLAW_GIT_DIR`), switches to `main`, rebases on upstream, builds, and
   installs the global CLI from that checkout.
 
@@ -47,35 +47,35 @@ update **without** changing your persisted channel:
 
 ```bash
 # Install a specific version
-openclaw update --tag 2026.3.14
+jarvis update --tag 2026.3.14
 
 # Install from the beta dist-tag (one-off, does not persist)
-openclaw update --tag beta
+jarvis update --tag beta
 
 # Install from GitHub main branch (npm tarball)
-openclaw update --tag main
+jarvis update --tag main
 
 # Install a specific npm package spec
-openclaw update --tag openclaw@2026.3.12
+jarvis update --tag jarvis@2026.3.12
 ```
 
 Notes:
 
 - `--tag` applies to **package (npm) installs only**. Git installs ignore it.
-- The tag is not persisted. Your next `openclaw update` uses your configured
+- The tag is not persisted. Your next `jarvis update` uses your configured
   channel as usual.
 - Downgrade protection: if the target version is older than your current version,
-  OpenClaw prompts for confirmation (skip with `--yes`).
+  JARVIS prompts for confirmation (skip with `--yes`).
 
 ## Dry run
 
-Preview what `openclaw update` would do without making changes:
+Preview what `jarvis update` would do without making changes:
 
 ```bash
-openclaw update --dry-run
-openclaw update --channel beta --dry-run
-openclaw update --tag 2026.3.14 --dry-run
-openclaw update --dry-run --json
+jarvis update --dry-run
+jarvis update --channel beta --dry-run
+jarvis update --tag 2026.3.14 --dry-run
+jarvis update --dry-run --json
 ```
 
 The dry run shows the effective channel, target version, planned actions, and
@@ -83,7 +83,7 @@ whether a downgrade confirmation would be required.
 
 ## Plugins and channels
 
-When you switch channels with `openclaw update`, OpenClaw also syncs plugin
+When you switch channels with `jarvis update`, JARVIS also syncs plugin
 sources:
 
 - `dev` prefers bundled plugins from the git checkout.
@@ -93,7 +93,7 @@ sources:
 ## Checking current status
 
 ```bash
-openclaw update status
+jarvis update status
 ```
 
 Shows the active channel, install kind (git or package), current version, and

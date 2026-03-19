@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/google";
+export * from "jarvis/plugin-sdk/google";

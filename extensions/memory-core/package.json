@@ -1,18 +1,18 @@
 {
-  "name": "@openclaw/memory-core",
+  "name": "@jarvis/memory-core",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw core memory search plugin",
+  "description": "JARVIS core memory search plugin",
   "type": "module",
   "peerDependencies": {
-    "openclaw": ">=2026.3.11"
+    "jarvis": ">=2026.3.11"
   },
   "peerDependenciesMeta": {
-    "openclaw": {
+    "jarvis": {
       "optional": true
     }
   },
-  "openclaw": {
+  "jarvis": {
     "extensions": [
       "./index.ts"
     ]

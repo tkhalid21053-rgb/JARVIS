@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/open-prose";
+export * from "jarvis/plugin-sdk/open-prose";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OpenClawConfig } from "../config/config.js";
+import type { JARVISConfig } from "../config/config.js";
 import {
   resolveGatewayConnectionAuth,
   resolveGatewayConnectionAuthFromConfig,
@@ -10,14 +10,14 @@ type ResolvedAuth = { token?: string; password?: string };
 
 type ConnectionAuthCase = {
   name: string;
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   env: NodeJS.ProcessEnv;
   options?: Partial<Omit<GatewayConnectionAuthOptions, "config" | "env">>;
   expected: ResolvedAuth;
 };
 
-function cfg(input: Partial<OpenClawConfig>): OpenClawConfig {
-  return input as OpenClawConfig;
+function cfg(input: Partial<JARVISConfig>): JARVISConfig {
+  return input as JARVISConfig;
 }
 
 function createRemoteModeConfig() {
@@ -61,7 +61,7 @@ function createUnresolvedLocalAuthConfig(params: {
   });
 }
 
-async function expectFailClosedOnUnresolvedLocalAuth(config: OpenClawConfig, path: string) {
+async function expectFailClosedOnUnresolvedLocalAuth(config: JARVISConfig, path: string) {
   await expect(
     resolveGatewayConnectionAuth({
       config,

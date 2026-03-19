@@ -1,6 +1,6 @@
-import { buildOpenAIImageGenerationProvider } from "openclaw/plugin-sdk/image-generation";
-import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
-import { buildOpenAISpeechProvider } from "openclaw/plugin-sdk/speech";
+import { buildOpenAIImageGenerationProvider } from "jarvis/plugin-sdk/image-generation";
+import { definePluginEntry } from "jarvis/plugin-sdk/plugin-entry";
+import { buildOpenAISpeechProvider } from "jarvis/plugin-sdk/speech";
 import { openaiMediaUnderstandingProvider } from "./media-understanding-provider.js";
 import { buildOpenAICodexProviderPlugin } from "./openai-codex-provider.js";
 import { buildOpenAIProvider } from "./openai-provider.js";

@@ -1,12 +1,12 @@
-import { createScopedDmSecurityResolver } from "openclaw/plugin-sdk/channel-config-helpers";
-import { createAccountStatusSink } from "openclaw/plugin-sdk/channel-lifecycle";
+import { createScopedDmSecurityResolver } from "jarvis/plugin-sdk/channel-config-helpers";
+import { createAccountStatusSink } from "jarvis/plugin-sdk/channel-lifecycle";
 import {
   createEmptyChannelResult,
   createPairingPrefixStripper,
   createRawChannelSendResultAdapter,
   createStaticReplyToModeResolver,
   createTextPairingAdapter,
-} from "openclaw/plugin-sdk/channel-runtime";
+} from "jarvis/plugin-sdk/channel-runtime";
 import { buildPassiveProbedChannelStatusSummary } from "../../shared/channel-status-summary.js";
 import type {
   ChannelAccountSnapshot,
@@ -14,7 +14,7 @@ import type {
   ChannelGroupContext,
   ChannelMessageActionAdapter,
   ChannelPlugin,
-  OpenClawConfig,
+  JARVISConfig,
   GroupToolPolicyConfig,
 } from "../runtime-api.js";
 import {
@@ -155,11 +155,11 @@ function resolveZalouserQrProfile(accountId?: string | null): string {
   return normalized;
 }
 
-function resolveZalouserOutboundChunkMode(cfg: OpenClawConfig, accountId?: string) {
+function resolveZalouserOutboundChunkMode(cfg: JARVISConfig, accountId?: string) {
   return getZalouserRuntime().channel.text.resolveChunkMode(cfg, "zalouser", accountId);
 }
 
-function resolveZalouserOutboundTextChunkLimit(cfg: OpenClawConfig, accountId?: string) {
+function resolveZalouserOutboundTextChunkLimit(cfg: JARVISConfig, accountId?: string) {
   return getZalouserRuntime().channel.text.resolveTextChunkLimit(cfg, "zalouser", accountId, {
     fallbackLimit: ZALOUSER_TEXT_CHUNK_LIMIT,
   });

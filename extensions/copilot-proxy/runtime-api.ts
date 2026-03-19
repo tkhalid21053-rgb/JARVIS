@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/copilot-proxy";
+export * from "jarvis/plugin-sdk/copilot-proxy";

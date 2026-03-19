@@ -66,10 +66,10 @@ describe("getTelegramSequentialKey", () => {
     ],
     [
       {
-        me: { username: "openclaw_bot" } as never,
+        me: { username: "jarvis_bot" } as never,
         message: mockMessage({
           chat: mockChat({ id: 123 }),
-          text: "/btw@openclaw_bot what is the time?",
+          text: "/btw@jarvis_bot what is the time?",
         }),
       },
       "telegram:123:btw:1",

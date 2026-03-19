@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/phone-control";
+export * from "jarvis/plugin-sdk/phone-control";

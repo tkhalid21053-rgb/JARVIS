@@ -1,7 +1,7 @@
-import { sendMessageWhatsApp as sendMessageWhatsAppImpl } from "openclaw/plugin-sdk/whatsapp";
+import { sendMessageWhatsApp as sendMessageWhatsAppImpl } from "jarvis/plugin-sdk/whatsapp";
 
 type RuntimeSend = {
-  sendMessage: typeof import("openclaw/plugin-sdk/whatsapp").sendMessageWhatsApp;
+  sendMessage: typeof import("jarvis/plugin-sdk/whatsapp").sendMessageWhatsApp;
 };
 
 export const runtimeSend = {

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChannelDirectoryEntry } from "../../channels/plugins/types.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { JARVISConfig } from "../../config/config.js";
 type TargetResolverModule = typeof import("./target-resolver.js");
 
 let resetDirectoryCache: TargetResolverModule["resetDirectoryCache"];
@@ -37,7 +37,7 @@ beforeEach(async () => {
 });
 
 describe("resolveMessagingTarget (directory fallback)", () => {
-  const cfg = {} as OpenClawConfig;
+  const cfg = {} as JARVISConfig;
 
   beforeEach(() => {
     resetDirectoryCache();

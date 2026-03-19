@@ -1,4 +1,4 @@
-import { resolveOutboundSendDep } from "openclaw/plugin-sdk/channel-runtime";
+import { resolveOutboundSendDep } from "jarvis/plugin-sdk/channel-runtime";
 import type { ChannelOutboundAdapter } from "../runtime-api.js";
 import { sendMessageMatrix, sendPollMatrix } from "./matrix/send.js";
 import { getMatrixRuntime } from "./runtime.js";

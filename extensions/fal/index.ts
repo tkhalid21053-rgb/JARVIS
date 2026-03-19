@@ -1,6 +1,6 @@
-import { definePluginEntry } from "openclaw/plugin-sdk/core";
-import { buildFalImageGenerationProvider } from "openclaw/plugin-sdk/image-generation";
-import { createProviderApiKeyAuthMethod } from "openclaw/plugin-sdk/provider-auth";
+import { definePluginEntry } from "jarvis/plugin-sdk/core";
+import { buildFalImageGenerationProvider } from "jarvis/plugin-sdk/image-generation";
+import { createProviderApiKeyAuthMethod } from "jarvis/plugin-sdk/provider-auth";
 import { applyFalConfig, FAL_DEFAULT_IMAGE_MODEL_REF } from "./onboard.js";
 
 const PROVIDER_ID = "fal";

@@ -1,6 +1,6 @@
-import OpenClawKit
+import JARVISKit
 import Testing
-@testable import OpenClaw
+@testable import JARVIS
 
 @Suite struct IOSGatewayChatTransportTests {
     @Test func requestsFailFastWhenGatewayNotConnected() async {

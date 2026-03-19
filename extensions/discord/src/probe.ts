@@ -1,6 +1,6 @@
-import type { BaseProbeResult } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveFetch } from "openclaw/plugin-sdk/infra-runtime";
-import { fetchWithTimeout } from "openclaw/plugin-sdk/text-runtime";
+import type { BaseProbeResult } from "jarvis/plugin-sdk/channel-runtime";
+import { resolveFetch } from "jarvis/plugin-sdk/infra-runtime";
+import { fetchWithTimeout } from "jarvis/plugin-sdk/text-runtime";
 import { normalizeDiscordToken } from "./token.js";
 
 const DISCORD_API_BASE = "https://discord.com/api/v10";

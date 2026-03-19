@@ -1,4 +1,4 @@
-import { definePluginEntry } from "openclaw/plugin-sdk/core";
+import { definePluginEntry } from "jarvis/plugin-sdk/core";
 import { createPerplexityWebSearchProvider } from "./src/perplexity-web-search-provider.js";
 
 export default definePluginEntry({

@@ -8,7 +8,7 @@ describe("openshell plugin config", () => {
       command: "openshell",
       gateway: undefined,
       gatewayEndpoint: undefined,
-      from: "openclaw",
+      from: "jarvis",
       policy: undefined,
       providers: [],
       gpu: false,

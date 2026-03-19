@@ -1,1 +1,1 @@
-export type { OpenClawPluginCommandDefinition } from "openclaw/plugin-sdk/core";
+export type { JARVISPluginCommandDefinition } from "jarvis/plugin-sdk/core";

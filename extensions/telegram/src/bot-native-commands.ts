@@ -1,33 +1,33 @@
 import type { Bot, Context } from "grammy";
-import { resolveCommandAuthorizedFromAuthorizers } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveNativeCommandSessionTargets } from "openclaw/plugin-sdk/channel-runtime";
-import { createReplyPrefixOptions } from "openclaw/plugin-sdk/channel-runtime";
-import { recordInboundSessionMetaSafe } from "openclaw/plugin-sdk/channel-runtime";
-import type { OpenClawConfig } from "openclaw/plugin-sdk/config-runtime";
-import type { ChannelGroupPolicy } from "openclaw/plugin-sdk/config-runtime";
-import { resolveMarkdownTableMode } from "openclaw/plugin-sdk/config-runtime";
+import { resolveCommandAuthorizedFromAuthorizers } from "jarvis/plugin-sdk/channel-runtime";
+import { resolveNativeCommandSessionTargets } from "jarvis/plugin-sdk/channel-runtime";
+import { createReplyPrefixOptions } from "jarvis/plugin-sdk/channel-runtime";
+import { recordInboundSessionMetaSafe } from "jarvis/plugin-sdk/channel-runtime";
+import type { JARVISConfig } from "jarvis/plugin-sdk/config-runtime";
+import type { ChannelGroupPolicy } from "jarvis/plugin-sdk/config-runtime";
+import { resolveMarkdownTableMode } from "jarvis/plugin-sdk/config-runtime";
 import {
   normalizeTelegramCommandName,
   resolveTelegramCustomCommands,
   TELEGRAM_COMMAND_NAME_PATTERN,
-} from "openclaw/plugin-sdk/config-runtime";
+} from "jarvis/plugin-sdk/config-runtime";
 import type {
   ReplyToMode,
   TelegramAccountConfig,
   TelegramDirectConfig,
   TelegramGroupConfig,
   TelegramTopicConfig,
-} from "openclaw/plugin-sdk/config-runtime";
-import { ensureConfiguredBindingRouteReady } from "openclaw/plugin-sdk/conversation-runtime";
-import { getAgentScopedMediaLocalRoots } from "openclaw/plugin-sdk/media-runtime";
+} from "jarvis/plugin-sdk/config-runtime";
+import { ensureConfiguredBindingRouteReady } from "jarvis/plugin-sdk/conversation-runtime";
+import { getAgentScopedMediaLocalRoots } from "jarvis/plugin-sdk/media-runtime";
 import {
   executePluginCommand,
   getPluginCommandSpecs,
   matchPluginCommand,
-} from "openclaw/plugin-sdk/plugin-runtime";
-import { resolveChunkMode } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveCommandAuthorization } from "openclaw/plugin-sdk/reply-runtime";
-import type { CommandArgs } from "openclaw/plugin-sdk/reply-runtime";
+} from "jarvis/plugin-sdk/plugin-runtime";
+import { resolveChunkMode } from "jarvis/plugin-sdk/reply-runtime";
+import { resolveCommandAuthorization } from "jarvis/plugin-sdk/reply-runtime";
+import type { CommandArgs } from "jarvis/plugin-sdk/reply-runtime";
 import {
   buildCommandTextFromArgs,
   findCommandByNativeName,
@@ -35,13 +35,13 @@ import {
   listNativeCommandSpecsForConfig,
   parseCommandArgs,
   resolveCommandArgMenu,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { resolveThreadSessionKeys } from "openclaw/plugin-sdk/routing";
-import { danger, logVerbose } from "openclaw/plugin-sdk/runtime-env";
-import { getChildLogger } from "openclaw/plugin-sdk/runtime-env";
-import type { RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
+} from "jarvis/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "jarvis/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "jarvis/plugin-sdk/routing";
+import { resolveThreadSessionKeys } from "jarvis/plugin-sdk/routing";
+import { danger, logVerbose } from "jarvis/plugin-sdk/runtime-env";
+import { getChildLogger } from "jarvis/plugin-sdk/runtime-env";
+import type { RuntimeEnv } from "jarvis/plugin-sdk/runtime-env";
 import { withTelegramApiErrorLogging } from "./api-logging.js";
 import { isSenderAllowed, normalizeDmAllowFromWithStore } from "./bot-access.js";
 import { defaultTelegramBotDeps, type TelegramBotDeps } from "./bot-deps.js";
@@ -92,7 +92,7 @@ type TelegramCommandAuthResult = {
 };
 
 export type RegisterTelegramHandlerParams = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId: string;
   bot: Bot;
   mediaMaxBytes: number;
@@ -124,7 +124,7 @@ export type RegisterTelegramHandlerParams = {
 
 export type RegisterTelegramNativeCommandsParams = {
   bot: Bot;
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   runtime: RuntimeEnv;
   accountId: string;
   telegramCfg: TelegramAccountConfig;
@@ -149,7 +149,7 @@ export type RegisterTelegramNativeCommandsParams = {
 async function resolveTelegramCommandAuth(params: {
   msg: NonNullable<TelegramNativeCommandContext["message"]>;
   bot: Bot;
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId: string;
   telegramCfg: TelegramAccountConfig;
   allowFrom?: Array<string | number>;

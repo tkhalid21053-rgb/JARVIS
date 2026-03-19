@@ -3,8 +3,8 @@ import {
   buildChannelKeyCandidates,
   resolveChannelEntryMatchWithFallback,
   type ChannelMatchSource,
-} from "openclaw/plugin-sdk/channel-runtime";
-import type { SlackReactionNotificationMode } from "openclaw/plugin-sdk/config-runtime";
+} from "jarvis/plugin-sdk/channel-runtime";
+import type { SlackReactionNotificationMode } from "jarvis/plugin-sdk/config-runtime";
 import type { SlackMessageEvent } from "../types.js";
 import { allowListMatches, normalizeAllowListLower, normalizeSlackSlug } from "./allow-list.js";
 

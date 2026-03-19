@@ -45,7 +45,7 @@ export type AcpServerOptions = {
 };
 
 export const ACP_AGENT_INFO = {
-  name: "openclaw-acp",
-  title: "OpenClaw ACP Gateway",
+  name: "jarvis-acp",
+  title: "JARVIS ACP Gateway",
   version: VERSION,
 };

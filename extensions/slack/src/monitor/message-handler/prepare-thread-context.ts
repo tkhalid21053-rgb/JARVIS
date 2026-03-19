@@ -1,6 +1,6 @@
-import { readSessionUpdatedAt } from "openclaw/plugin-sdk/config-runtime";
-import { formatInboundEnvelope } from "openclaw/plugin-sdk/reply-runtime";
-import { logVerbose } from "openclaw/plugin-sdk/runtime-env";
+import { readSessionUpdatedAt } from "jarvis/plugin-sdk/config-runtime";
+import { formatInboundEnvelope } from "jarvis/plugin-sdk/reply-runtime";
+import { logVerbose } from "jarvis/plugin-sdk/runtime-env";
 import type { ResolvedSlackAccount } from "../../accounts.js";
 import type { SlackMessageEvent } from "../../types.js";
 import type { SlackMonitorContext } from "../context.js";
@@ -30,7 +30,7 @@ export async function resolveSlackThreadContextData(params: {
   storePath: string;
   sessionKey: string;
   envelopeOptions: ReturnType<
-    typeof import("openclaw/plugin-sdk/reply-runtime").resolveEnvelopeFormatOptions
+    typeof import("jarvis/plugin-sdk/reply-runtime").resolveEnvelopeFormatOptions
   >;
   effectiveDirectMedia: SlackMediaResult[] | null;
 }): Promise<SlackThreadContextData> {

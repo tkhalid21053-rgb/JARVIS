@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/nextcloud-talk";
+export * from "jarvis/plugin-sdk/nextcloud-talk";

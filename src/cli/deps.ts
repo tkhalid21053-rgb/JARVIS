@@ -70,4 +70,4 @@ export function createOutboundSendDeps(deps: CliDeps): OutboundSendDeps {
   return createOutboundSendDepsFromCliSource(deps);
 }
 
-export { logWebSelfId } from "openclaw/plugin-sdk/whatsapp";
+export { logWebSelfId } from "jarvis/plugin-sdk/whatsapp";

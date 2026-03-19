@@ -1,5 +1,5 @@
 export type {
-  OpenClawPluginApi,
+  JARVISPluginApi,
   ProviderAuthContext,
   ProviderAuthMethodNonInteractiveContext,
   ProviderAuthResult,

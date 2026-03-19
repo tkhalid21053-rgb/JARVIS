@@ -1,4 +1,4 @@
-import type { OpenClawConfig } from "openclaw/plugin-sdk/whatsapp";
+import type { JARVISConfig } from "jarvis/plugin-sdk/whatsapp";
 import { describe, expect, it } from "vitest";
 import {
   createDirectoryTestRuntime,
@@ -25,7 +25,7 @@ describe("whatsapp directory", () => {
           },
         },
       },
-    } as unknown as OpenClawConfig;
+    } as unknown as JARVISConfig;
 
     const directory = expectDirectorySurface(whatsappPlugin.directory);
 

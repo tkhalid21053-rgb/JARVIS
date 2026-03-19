@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/mattermost";
+export * from "jarvis/plugin-sdk/mattermost";

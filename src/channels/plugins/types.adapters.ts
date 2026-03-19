@@ -1,6 +1,6 @@
 import type { ReplyPayload } from "../../auto-reply/types.js";
 import type { ConfiguredBindingRule } from "../../config/bindings.js";
-import type { OpenClawConfig } from "../../config/config.js";
+import type { JARVISConfig } from "../../config/config.js";
 import type { GroupToolPolicyConfig } from "../../config/types.tools.js";
 import type { ExecApprovalRequest, ExecApprovalResolved } from "../../infra/exec-approvals.js";
 import type { OutboundDeliveryResult, OutboundSendDeps } from "../../infra/outbound/deliver.js";
@@ -55,59 +55,59 @@ type BivariantCallback<T extends (...args: never[]) => unknown> = {
 
 export type ChannelSetupAdapter = {
   resolveAccountId?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string;
     input?: ChannelSetupInput;
   }) => string;
   resolveBindingAccountId?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     agentId: string;
     accountId?: string;
   }) => string | undefined;
   applyAccountName?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId: string;
     name?: string;
-  }) => OpenClawConfig;
+  }) => JARVISConfig;
   applyAccountConfig: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId: string;
     input: ChannelSetupInput;
-  }) => OpenClawConfig;
+  }) => JARVISConfig;
   validateInput?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId: string;
     input: ChannelSetupInput;
   }) => string | null;
 };
 
 export type ChannelConfigAdapter<ResolvedAccount> = {
-  listAccountIds: (cfg: OpenClawConfig) => string[];
-  resolveAccount: (cfg: OpenClawConfig, accountId?: string | null) => ResolvedAccount;
-  inspectAccount?: (cfg: OpenClawConfig, accountId?: string | null) => unknown;
-  defaultAccountId?: (cfg: OpenClawConfig) => string;
+  listAccountIds: (cfg: JARVISConfig) => string[];
+  resolveAccount: (cfg: JARVISConfig, accountId?: string | null) => ResolvedAccount;
+  inspectAccount?: (cfg: JARVISConfig, accountId?: string | null) => unknown;
+  defaultAccountId?: (cfg: JARVISConfig) => string;
   setAccountEnabled?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId: string;
     enabled: boolean;
-  }) => OpenClawConfig;
-  deleteAccount?: (params: { cfg: OpenClawConfig; accountId: string }) => OpenClawConfig;
-  isEnabled?: (account: ResolvedAccount, cfg: OpenClawConfig) => boolean;
-  disabledReason?: (account: ResolvedAccount, cfg: OpenClawConfig) => string;
-  isConfigured?: (account: ResolvedAccount, cfg: OpenClawConfig) => boolean | Promise<boolean>;
-  unconfiguredReason?: (account: ResolvedAccount, cfg: OpenClawConfig) => string;
-  describeAccount?: (account: ResolvedAccount, cfg: OpenClawConfig) => ChannelAccountSnapshot;
+  }) => JARVISConfig;
+  deleteAccount?: (params: { cfg: JARVISConfig; accountId: string }) => JARVISConfig;
+  isEnabled?: (account: ResolvedAccount, cfg: JARVISConfig) => boolean;
+  disabledReason?: (account: ResolvedAccount, cfg: JARVISConfig) => string;
+  isConfigured?: (account: ResolvedAccount, cfg: JARVISConfig) => boolean | Promise<boolean>;
+  unconfiguredReason?: (account: ResolvedAccount, cfg: JARVISConfig) => string;
+  describeAccount?: (account: ResolvedAccount, cfg: JARVISConfig) => ChannelAccountSnapshot;
   resolveAllowFrom?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
   }) => Array<string | number> | undefined;
   formatAllowFrom?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     allowFrom: Array<string | number>;
   }) => string[];
   resolveDefaultTo?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
   }) => string | undefined;
 };
@@ -119,7 +119,7 @@ export type ChannelGroupAdapter = {
 };
 
 export type ChannelOutboundContext = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   to: string;
   text: string;
   mediaUrl?: string;
@@ -152,12 +152,12 @@ export type ChannelOutboundAdapter = {
   normalizePayload?: (params: { payload: ReplyPayload }) => ReplyPayload | null;
   shouldSkipPlainTextSanitization?: (params: { payload: ReplyPayload }) => boolean;
   resolveEffectiveTextChunkLimit?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     fallbackLimit?: number;
   }) => number | undefined;
   resolveTarget?: (params: {
-    cfg?: OpenClawConfig;
+    cfg?: JARVISConfig;
     to?: string;
     allowFrom?: string[];
     accountId?: string | null;
@@ -181,14 +181,14 @@ export type ChannelStatusAdapter<ResolvedAccount, Probe = unknown, Audit = unkno
   defaultRuntime?: ChannelAccountSnapshot;
   buildChannelSummary?: (params: {
     account: ResolvedAccount;
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     defaultAccountId: string;
     snapshot: ChannelAccountSnapshot;
   }) => Record<string, unknown> | Promise<Record<string, unknown>>;
   probeAccount?: (params: {
     account: ResolvedAccount;
     timeoutMs: number;
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
   }) => Promise<Probe>;
   formatCapabilitiesProbe?: BivariantCallback<
     (params: { probe: Probe }) => ChannelCapabilitiesDisplayLine[]
@@ -196,14 +196,14 @@ export type ChannelStatusAdapter<ResolvedAccount, Probe = unknown, Audit = unkno
   auditAccount?: (params: {
     account: ResolvedAccount;
     timeoutMs: number;
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     probe?: Probe;
   }) => Promise<Audit>;
   buildCapabilitiesDiagnostics?: BivariantCallback<
     (params: {
       account: ResolvedAccount;
       timeoutMs: number;
-      cfg: OpenClawConfig;
+      cfg: JARVISConfig;
       probe?: Probe;
       audit?: Audit;
       target?: string;
@@ -211,20 +211,20 @@ export type ChannelStatusAdapter<ResolvedAccount, Probe = unknown, Audit = unkno
   >;
   buildAccountSnapshot?: (params: {
     account: ResolvedAccount;
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     runtime?: ChannelAccountSnapshot;
     probe?: Probe;
     audit?: Audit;
   }) => ChannelAccountSnapshot | Promise<ChannelAccountSnapshot>;
   logSelfId?: (params: {
     account: ResolvedAccount;
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     runtime: RuntimeEnv;
     includeChannelPrefix?: boolean;
   }) => void;
   resolveAccountState?: (params: {
     account: ResolvedAccount;
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     configured: boolean;
     enabled: boolean;
   }) => ChannelAccountState;
@@ -232,7 +232,7 @@ export type ChannelStatusAdapter<ResolvedAccount, Probe = unknown, Audit = unkno
 };
 
 export type ChannelGatewayContext<ResolvedAccount = unknown> = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId: string;
   account: ResolvedAccount;
   runtime: RuntimeEnv;
@@ -299,7 +299,7 @@ export type ChannelGatewayContext<ResolvedAccount = unknown> = {
    * - External plugins should check for undefined before using
    *
    * @since Plugin SDK 2026.2.19
-   * @see {@link https://docs.openclaw.ai/plugins/developing-plugins | Plugin SDK documentation}
+   * @see {@link https://docs.jarvis.ai/plugins/developing-plugins | Plugin SDK documentation}
    */
   channelRuntime?: PluginRuntime["channel"];
 };
@@ -321,7 +321,7 @@ export type ChannelLoginWithQrWaitResult = {
 };
 
 export type ChannelLogoutContext<ResolvedAccount = unknown> = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId: string;
   account: ResolvedAccount;
   runtime: RuntimeEnv;
@@ -332,7 +332,7 @@ export type ChannelPairingAdapter = {
   idLabel: string;
   normalizeAllowEntry?: (entry: string) => string;
   notifyApproval?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     id: string;
     runtime?: RuntimeEnv;
   }) => Promise<void>;
@@ -356,7 +356,7 @@ export type ChannelGatewayAdapter<ResolvedAccount = unknown> = {
 
 export type ChannelAuthAdapter = {
   login?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     runtime: RuntimeEnv;
     verbose?: boolean;
@@ -366,24 +366,24 @@ export type ChannelAuthAdapter = {
 
 export type ChannelHeartbeatAdapter = {
   checkReady?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     deps?: ChannelHeartbeatDeps;
   }) => Promise<{ ok: boolean; reason: string }>;
-  resolveRecipients?: (params: { cfg: OpenClawConfig; opts?: { to?: string; all?: boolean } }) => {
+  resolveRecipients?: (params: { cfg: JARVISConfig; opts?: { to?: string; all?: boolean } }) => {
     recipients: string[];
     source: string;
   };
 };
 
 type ChannelDirectorySelfParams = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId?: string | null;
   runtime: RuntimeEnv;
 };
 
 type ChannelDirectoryListParams = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId?: string | null;
   query?: string | null;
   limit?: number | null;
@@ -391,7 +391,7 @@ type ChannelDirectoryListParams = {
 };
 
 type ChannelDirectoryListGroupMembersParams = {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId?: string | null;
   groupId: string;
   limit?: number | null;
@@ -421,7 +421,7 @@ export type ChannelResolveResult = {
 
 export type ChannelResolverAdapter = {
   resolveTargets: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     inputs: string[];
     kind: ChannelResolveKind;
@@ -431,7 +431,7 @@ export type ChannelResolverAdapter = {
 
 export type ChannelElevatedAdapter = {
   allowFromFallback?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
   }) => Array<string | number> | undefined;
 };
@@ -443,13 +443,13 @@ export type ChannelCommandAdapter = {
 
 export type ChannelLifecycleAdapter = {
   onAccountConfigChanged?: (params: {
-    prevCfg: OpenClawConfig;
-    nextCfg: OpenClawConfig;
+    prevCfg: JARVISConfig;
+    nextCfg: JARVISConfig;
     accountId: string;
     runtime: RuntimeEnv;
   }) => Promise<void> | void;
   onAccountRemoved?: (params: {
-    prevCfg: OpenClawConfig;
+    prevCfg: JARVISConfig;
     accountId: string;
     runtime: RuntimeEnv;
   }) => Promise<void> | void;
@@ -457,33 +457,33 @@ export type ChannelLifecycleAdapter = {
 
 export type ChannelExecApprovalAdapter = {
   getInitiatingSurfaceState?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
   }) => ChannelExecApprovalInitiatingSurfaceState;
   shouldSuppressLocalPrompt?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     payload: ReplyPayload;
   }) => boolean;
-  hasConfiguredDmRoute?: (params: { cfg: OpenClawConfig }) => boolean;
+  hasConfiguredDmRoute?: (params: { cfg: JARVISConfig }) => boolean;
   shouldSuppressForwardingFallback?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     target: ChannelExecApprovalForwardTarget;
     request: ExecApprovalRequest;
   }) => boolean;
   buildPendingPayload?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     request: ExecApprovalRequest;
     target: ChannelExecApprovalForwardTarget;
     nowMs: number;
   }) => ReplyPayload | null;
   buildResolvedPayload?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     resolved: ExecApprovalResolved;
     target: ChannelExecApprovalForwardTarget;
   }) => ReplyPayload | null;
   beforeDeliverPending?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     target: ChannelExecApprovalForwardTarget;
     payload: ReplyPayload;
   }) => Promise<void> | void;
@@ -491,7 +491,7 @@ export type ChannelExecApprovalAdapter = {
 
 export type ChannelAllowlistAdapter = {
   applyConfigEdit?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     parsedConfig: Record<string, unknown>;
     accountId?: string | null;
     scope: "dm" | "group";
@@ -519,7 +519,7 @@ export type ChannelAllowlistAdapter = {
           }
       >
     | null;
-  readConfig?: (params: { cfg: OpenClawConfig; accountId?: string | null }) =>
+  readConfig?: (params: { cfg: JARVISConfig; accountId?: string | null }) =>
     | {
         dmAllowFrom?: Array<string | number>;
         groupAllowFrom?: Array<string | number>;
@@ -535,7 +535,7 @@ export type ChannelAllowlistAdapter = {
         groupOverrides?: Array<{ label: string; entries: Array<string | number> }>;
       }>;
   resolveNames?: (params: {
-    cfg: OpenClawConfig;
+    cfg: JARVISConfig;
     accountId?: string | null;
     scope: "dm" | "group";
     entries: string[];

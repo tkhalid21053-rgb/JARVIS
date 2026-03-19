@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/thread-ownership";
+export * from "jarvis/plugin-sdk/thread-ownership";

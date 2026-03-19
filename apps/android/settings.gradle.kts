@@ -14,6 +14,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "OpenClawNodeAndroid"
+rootProject.name = "JARVISNodeAndroid"
 include(":app")
 include(":benchmark")

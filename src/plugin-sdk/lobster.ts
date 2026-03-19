@@ -9,7 +9,7 @@ export {
 } from "./windows-spawn.js";
 export type {
   AnyAgentTool,
-  OpenClawPluginApi,
-  OpenClawPluginToolContext,
-  OpenClawPluginToolFactory,
+  JARVISPluginApi,
+  JARVISPluginToolContext,
+  JARVISPluginToolFactory,
 } from "../plugins/types.js";

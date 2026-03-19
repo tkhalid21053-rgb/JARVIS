@@ -1,6 +1,6 @@
 import path from "node:path";
-import type { OpenClawPluginApi } from "./api.js";
-import { resolvePreferredOpenClawTmpDir } from "./api.js";
+import type { JARVISPluginApi } from "./api.js";
+import { resolvePreferredJARVISTmpDir } from "./api.js";
 import {
   diffsPluginConfigSchema,
   resolveDiffsPluginDefaults,
@@ -16,11 +16,11 @@ const plugin = {
   name: "Diffs",
   description: "Read-only diff viewer and PNG/PDF renderer for agents.",
   configSchema: diffsPluginConfigSchema,
-  register(api: OpenClawPluginApi) {
+  register(api: JARVISPluginApi) {
     const defaults = resolveDiffsPluginDefaults(api.pluginConfig);
     const security = resolveDiffsPluginSecurity(api.pluginConfig);
     const store = new DiffArtifactStore({
-      rootDir: path.join(resolvePreferredOpenClawTmpDir(), "openclaw-diffs"),
+      rootDir: path.join(resolvePreferredJARVISTmpDir(), "jarvis-diffs"),
       logger: api.logger,
     });
 

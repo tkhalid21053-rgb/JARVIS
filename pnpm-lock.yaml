@@ -362,7 +362,7 @@ importers:
       google-auth-library:
         specifier: ^10.6.2
         version: 10.6.2
-      openclaw:
+      jarvis:
         specifier: '>=2026.3.11'
         version: 2026.3.13(@napi-rs/canvas@0.1.95)(@types/express@5.0.6)(audio-decode@2.2.3)(jimp@1.6.0)(node-llama-cpp@3.16.2(typescript@5.9.3))
 
@@ -429,7 +429,7 @@ importers:
 
   extensions/memory-core:
     dependencies:
-      openclaw:
+      jarvis:
         specifier: '>=2026.3.11'
         version: 2026.3.13(@napi-rs/canvas@0.1.95)(@types/express@5.0.6)(audio-decode@2.2.3)(jimp@1.6.0)(node-llama-cpp@3.16.2(typescript@5.9.3))
 
@@ -621,13 +621,13 @@ importers:
 
   packages/clawdbot:
     dependencies:
-      openclaw:
+      jarvis:
         specifier: workspace:*
         version: link:../..
 
   packages/moltbot:
     dependencies:
-      openclaw:
+      jarvis:
         specifier: workspace:*
         version: link:../..
 
@@ -5862,7 +5862,7 @@ packages:
       zod:
         optional: true
 
-  openclaw@2026.3.13:
+  jarvis@2026.3.13:
     resolution: {integrity: sha512-/juSUb070Xz8K8CnShjaZQr7CVtRaW4FbR93lgr1hLepcRSbyz2PQR+V4w5giVWkea61opXWPA6Vb8dybaztFg==}
     engines: {node: '>=22.16.0'}
     hasBin: true
@@ -13916,7 +13916,7 @@ snapshots:
       ws: 8.19.0
       zod: 4.3.6
 
-  openclaw@2026.3.13(@napi-rs/canvas@0.1.95)(@types/express@5.0.6)(audio-decode@2.2.3)(jimp@1.6.0)(node-llama-cpp@3.16.2(typescript@5.9.3)):
+  jarvis@2026.3.13(@napi-rs/canvas@0.1.95)(@types/express@5.0.6)(audio-decode@2.2.3)(jimp@1.6.0)(node-llama-cpp@3.16.2(typescript@5.9.3)):
     dependencies:
       '@agentclientprotocol/sdk': 0.16.1(zod@4.3.6)
       '@aws-sdk/client-bedrock': 3.1009.0

@@ -2,9 +2,9 @@ import {
   buildLegacyDmAccountAllowlistAdapter,
   createAccountScopedAllowlistNameResolver,
   createFlatAllowlistOverrideResolver,
-} from "openclaw/plugin-sdk/allowlist-config-edit";
-import { createScopedDmSecurityResolver } from "openclaw/plugin-sdk/channel-config-helpers";
-import { createOpenProviderConfiguredRouteWarningCollector } from "openclaw/plugin-sdk/channel-policy";
+} from "jarvis/plugin-sdk/allowlist-config-edit";
+import { createScopedDmSecurityResolver } from "jarvis/plugin-sdk/channel-config-helpers";
+import { createOpenProviderConfiguredRouteWarningCollector } from "jarvis/plugin-sdk/channel-policy";
 import {
   createAttachedChannelResultAdapter,
   createChannelDirectoryAdapter,
@@ -14,9 +14,9 @@ import {
   createTextPairingAdapter,
   resolveOutboundSendDep,
   resolveTargetsWithOptionalToken,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { buildOutboundBaseSessionKey, normalizeOutboundThreadId } from "openclaw/plugin-sdk/core";
-import { resolveThreadSessionKeys, type RoutePeer } from "openclaw/plugin-sdk/routing";
+} from "jarvis/plugin-sdk/channel-runtime";
+import { buildOutboundBaseSessionKey, normalizeOutboundThreadId } from "jarvis/plugin-sdk/core";
+import { resolveThreadSessionKeys, type RoutePeer } from "jarvis/plugin-sdk/routing";
 import { buildPassiveProbedChannelStatusSummary } from "../../shared/channel-status-summary.js";
 import {
   listEnabledSlackAccounts,
@@ -46,7 +46,7 @@ import {
   projectCredentialSnapshotFields,
   resolveConfiguredFromRequiredCredentialStatuses,
   type ChannelPlugin,
-  type OpenClawConfig,
+  type JARVISConfig,
 } from "./runtime-api.js";
 import { getSlackRuntime } from "./runtime.js";
 import { fetchSlackScopes } from "./scopes.js";
@@ -151,7 +151,7 @@ function parseSlackExplicitTarget(raw: string) {
 }
 
 function buildSlackBaseSessionKey(params: {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   agentId: string;
   accountId?: string | null;
   peer: RoutePeer;
@@ -160,7 +160,7 @@ function buildSlackBaseSessionKey(params: {
 }
 
 async function resolveSlackChannelType(params: {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   accountId?: string | null;
   channelId: string;
 }): Promise<"channel" | "group" | "dm" | "unknown"> {
@@ -223,7 +223,7 @@ async function resolveSlackChannelType(params: {
 }
 
 async function resolveSlackOutboundSessionRoute(params: {
-  cfg: OpenClawConfig;
+  cfg: JARVISConfig;
   agentId: string;
   accountId?: string | null;
   target: string;
@@ -474,7 +474,7 @@ export const slackPlugin: ChannelPlugin<ResolvedSlackAccount> = {
     invoke: async (action, cfg, toolContext) =>
       await getSlackRuntime().channel.slack.handleSlackAction(
         action,
-        cfg as OpenClawConfig,
+        cfg as JARVISConfig,
         toolContext as SlackActionContext | undefined,
       ),
   }),

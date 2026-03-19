@@ -1,11 +1,11 @@
-import { getActiveWebListener } from "openclaw/plugin-sdk/whatsapp";
+import { getActiveWebListener } from "jarvis/plugin-sdk/whatsapp";
 import {
   getWebAuthAgeMs,
   logWebSelfId,
   logoutWeb,
   readWebSelfId,
   webAuthExists,
-} from "openclaw/plugin-sdk/whatsapp";
+} from "jarvis/plugin-sdk/whatsapp";
 import {
   createLazyRuntimeMethodBinder,
   createLazyRuntimeSurface,
@@ -63,15 +63,15 @@ const handleWhatsAppActionLazy: PluginRuntime["channel"]["whatsapp"]["handleWhat
     return handleWhatsAppAction(...args);
   };
 
-let webLoginQrPromise: Promise<typeof import("openclaw/plugin-sdk/whatsapp-login-qr")> | null =
+let webLoginQrPromise: Promise<typeof import("jarvis/plugin-sdk/whatsapp-login-qr")> | null =
   null;
 let webChannelPromise: Promise<typeof import("../../channels/web/index.js")> | null = null;
 let whatsappActionsPromise: Promise<
-  typeof import("openclaw/plugin-sdk/whatsapp-action-runtime")
+  typeof import("jarvis/plugin-sdk/whatsapp-action-runtime")
 > | null = null;
 
 function loadWebLoginQr() {
-  webLoginQrPromise ??= import("openclaw/plugin-sdk/whatsapp-login-qr");
+  webLoginQrPromise ??= import("jarvis/plugin-sdk/whatsapp-login-qr");
   return webLoginQrPromise;
 }
 
@@ -81,7 +81,7 @@ function loadWebChannel() {
 }
 
 function loadWhatsAppActions() {
-  whatsappActionsPromise ??= import("openclaw/plugin-sdk/whatsapp-action-runtime");
+  whatsappActionsPromise ??= import("jarvis/plugin-sdk/whatsapp-action-runtime");
   return whatsappActionsPromise;
 }
 

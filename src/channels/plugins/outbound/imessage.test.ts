@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { imessageOutbound } from "../../../../test/channel-outbounds.js";
-import type { OpenClawConfig } from "../../../config/config.js";
+import type { JARVISConfig } from "../../../config/config.js";
 
 describe("imessageOutbound", () => {
-  const cfg: OpenClawConfig = {
+  const cfg: JARVISConfig = {
     channels: {
       imessage: {
         mediaMaxMb: 2,

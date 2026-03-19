@@ -7,15 +7,15 @@ export {
   monitorWebChannel,
   resolveHeartbeatRecipients,
   runWebHeartbeatOnce,
-} from "openclaw/plugin-sdk/whatsapp";
+} from "jarvis/plugin-sdk/whatsapp";
 export {
   extractMediaPlaceholder,
   extractText,
   monitorWebInbox,
-} from "openclaw/plugin-sdk/whatsapp";
-export { loginWeb } from "openclaw/plugin-sdk/whatsapp";
+} from "jarvis/plugin-sdk/whatsapp";
+export { loginWeb } from "jarvis/plugin-sdk/whatsapp";
 export { loadWebMedia, optimizeImageToJpeg } from "./media/web-media.js";
-export { sendMessageWhatsApp } from "openclaw/plugin-sdk/whatsapp";
+export { sendMessageWhatsApp } from "jarvis/plugin-sdk/whatsapp";
 export {
   createWaSocket,
   formatError,
@@ -26,4 +26,4 @@ export {
   WA_WEB_AUTH_DIR,
   waitForWaConnection,
   webAuthExists,
-} from "openclaw/plugin-sdk/whatsapp";
+} from "jarvis/plugin-sdk/whatsapp";

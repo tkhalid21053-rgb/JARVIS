@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/msteams";
+export * from "jarvis/plugin-sdk/msteams";

@@ -1,35 +1,35 @@
-import { resolveIdentityNamePrefix } from "openclaw/plugin-sdk/agent-runtime";
-import { toLocationContext } from "openclaw/plugin-sdk/channel-runtime";
-import { createReplyPrefixOptions } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveInboundSessionEnvelopeContext } from "openclaw/plugin-sdk/channel-runtime";
-import type { loadConfig } from "openclaw/plugin-sdk/config-runtime";
-import { resolveMarkdownTableMode } from "openclaw/plugin-sdk/config-runtime";
-import { recordSessionMetaFromInbound } from "openclaw/plugin-sdk/config-runtime";
-import { getAgentScopedMediaLocalRoots } from "openclaw/plugin-sdk/media-runtime";
-import { resolveSendableOutboundReplyParts } from "openclaw/plugin-sdk/reply-payload";
-import { resolveChunkMode, resolveTextChunkLimit } from "openclaw/plugin-sdk/reply-runtime";
-import { shouldComputeCommandAuthorized } from "openclaw/plugin-sdk/reply-runtime";
-import { formatInboundEnvelope } from "openclaw/plugin-sdk/reply-runtime";
-import type { getReplyFromConfig } from "openclaw/plugin-sdk/reply-runtime";
+import { resolveIdentityNamePrefix } from "jarvis/plugin-sdk/agent-runtime";
+import { toLocationContext } from "jarvis/plugin-sdk/channel-runtime";
+import { createReplyPrefixOptions } from "jarvis/plugin-sdk/channel-runtime";
+import { resolveInboundSessionEnvelopeContext } from "jarvis/plugin-sdk/channel-runtime";
+import type { loadConfig } from "jarvis/plugin-sdk/config-runtime";
+import { resolveMarkdownTableMode } from "jarvis/plugin-sdk/config-runtime";
+import { recordSessionMetaFromInbound } from "jarvis/plugin-sdk/config-runtime";
+import { getAgentScopedMediaLocalRoots } from "jarvis/plugin-sdk/media-runtime";
+import { resolveSendableOutboundReplyParts } from "jarvis/plugin-sdk/reply-payload";
+import { resolveChunkMode, resolveTextChunkLimit } from "jarvis/plugin-sdk/reply-runtime";
+import { shouldComputeCommandAuthorized } from "jarvis/plugin-sdk/reply-runtime";
+import { formatInboundEnvelope } from "jarvis/plugin-sdk/reply-runtime";
+import type { getReplyFromConfig } from "jarvis/plugin-sdk/reply-runtime";
 import {
   buildHistoryContextFromEntries,
   type HistoryEntry,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { finalizeInboundContext } from "openclaw/plugin-sdk/reply-runtime";
-import { dispatchReplyWithBufferedBlockDispatcher } from "openclaw/plugin-sdk/reply-runtime";
-import type { ReplyPayload } from "openclaw/plugin-sdk/reply-runtime";
+} from "jarvis/plugin-sdk/reply-runtime";
+import { finalizeInboundContext } from "jarvis/plugin-sdk/reply-runtime";
+import { dispatchReplyWithBufferedBlockDispatcher } from "jarvis/plugin-sdk/reply-runtime";
+import type { ReplyPayload } from "jarvis/plugin-sdk/reply-runtime";
 import {
   resolveInboundLastRouteSessionKey,
   type resolveAgentRoute,
-} from "openclaw/plugin-sdk/routing";
-import { logVerbose, shouldLogVerbose } from "openclaw/plugin-sdk/runtime-env";
-import type { getChildLogger } from "openclaw/plugin-sdk/runtime-env";
+} from "jarvis/plugin-sdk/routing";
+import { logVerbose, shouldLogVerbose } from "jarvis/plugin-sdk/runtime-env";
+import type { getChildLogger } from "jarvis/plugin-sdk/runtime-env";
 import {
   readStoreAllowFromForDmPolicy,
   resolvePinnedMainDmOwnerFromAllowlist,
   resolveDmGroupAccessWithCommandGate,
-} from "openclaw/plugin-sdk/security-runtime";
-import { jidToE164, normalizeE164 } from "openclaw/plugin-sdk/text-runtime";
+} from "jarvis/plugin-sdk/security-runtime";
+import { jidToE164, normalizeE164 } from "jarvis/plugin-sdk/text-runtime";
 import { resolveWhatsAppAccount } from "../../accounts.js";
 import { newConnectionId } from "../../reconnect.js";
 import { formatError } from "../../session.js";

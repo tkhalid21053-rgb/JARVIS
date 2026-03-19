@@ -13,8 +13,8 @@ export {
   ToolAuthorizationError,
   WhatsAppConfigSchema,
   type ChannelPlugin,
-  type OpenClawConfig,
-} from "openclaw/plugin-sdk/whatsapp-core";
+  type JARVISConfig,
+} from "jarvis/plugin-sdk/whatsapp-core";
 
 export {
   createWhatsAppOutboundBase,
@@ -26,6 +26,6 @@ export {
   type DmPolicy,
   type GroupPolicy,
   type WhatsAppAccountConfig,
-} from "openclaw/plugin-sdk/whatsapp";
+} from "jarvis/plugin-sdk/whatsapp";
 
-export { monitorWebChannel } from "openclaw/plugin-sdk/whatsapp";
+export { monitorWebChannel } from "jarvis/plugin-sdk/whatsapp";

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/venice-provider",
+  "name": "@jarvis/venice-provider",
   "version": "2026.3.14",
   "private": true,
-  "description": "OpenClaw Venice provider plugin",
+  "description": "JARVIS Venice provider plugin",
   "type": "module",
-  "openclaw": {
+  "jarvis": {
     "extensions": [
       "./index.ts"
     ]

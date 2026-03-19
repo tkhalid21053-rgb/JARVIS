@@ -1,11 +1,11 @@
-import { buildDmGroupAccountAllowlistAdapter } from "openclaw/plugin-sdk/allowlist-config-edit";
+import { buildDmGroupAccountAllowlistAdapter } from "jarvis/plugin-sdk/allowlist-config-edit";
 import {
   createAttachedChannelResultAdapter,
   resolveOutboundSendDep,
-} from "openclaw/plugin-sdk/channel-runtime";
-import { buildOutboundBaseSessionKey } from "openclaw/plugin-sdk/core";
-import { createLazyRuntimeModule } from "openclaw/plugin-sdk/lazy-runtime";
-import { type RoutePeer } from "openclaw/plugin-sdk/routing";
+} from "jarvis/plugin-sdk/channel-runtime";
+import { buildOutboundBaseSessionKey } from "jarvis/plugin-sdk/core";
+import { createLazyRuntimeModule } from "jarvis/plugin-sdk/lazy-runtime";
+import { type RoutePeer } from "jarvis/plugin-sdk/routing";
 import { buildPassiveProbedChannelStatusSummary } from "../../shared/channel-status-summary.js";
 import {
   collectStatusIssuesFromLastError,

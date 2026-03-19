@@ -1,1 +1,1 @@
-export * from "openclaw/plugin-sdk/irc";
+export * from "jarvis/plugin-sdk/irc";

@@ -1,41 +1,41 @@
 import type { Message, ReactionTypeEmoji } from "@grammyjs/types";
-import { resolveAgentDir, resolveDefaultAgentId } from "openclaw/plugin-sdk/agent-runtime";
-import { resolveDefaultModelForAgent } from "openclaw/plugin-sdk/agent-runtime";
-import { shouldDebounceTextInbound } from "openclaw/plugin-sdk/channel-runtime";
-import { resolveChannelConfigWrites } from "openclaw/plugin-sdk/channel-runtime";
-import { writeConfigFile } from "openclaw/plugin-sdk/config-runtime";
+import { resolveAgentDir, resolveDefaultAgentId } from "jarvis/plugin-sdk/agent-runtime";
+import { resolveDefaultModelForAgent } from "jarvis/plugin-sdk/agent-runtime";
+import { shouldDebounceTextInbound } from "jarvis/plugin-sdk/channel-runtime";
+import { resolveChannelConfigWrites } from "jarvis/plugin-sdk/channel-runtime";
+import { writeConfigFile } from "jarvis/plugin-sdk/config-runtime";
 import {
   loadSessionStore,
   resolveSessionStoreEntry,
   updateSessionStore,
-} from "openclaw/plugin-sdk/config-runtime";
-import type { DmPolicy } from "openclaw/plugin-sdk/config-runtime";
+} from "jarvis/plugin-sdk/config-runtime";
+import type { DmPolicy } from "jarvis/plugin-sdk/config-runtime";
 import type {
   TelegramDirectConfig,
   TelegramGroupConfig,
   TelegramTopicConfig,
-} from "openclaw/plugin-sdk/config-runtime";
-import { applyModelOverrideToSessionEntry } from "openclaw/plugin-sdk/config-runtime";
+} from "jarvis/plugin-sdk/config-runtime";
+import { applyModelOverrideToSessionEntry } from "jarvis/plugin-sdk/config-runtime";
 import {
   buildPluginBindingResolvedText,
   parsePluginBindingApprovalCustomId,
   resolvePluginConversationBindingApproval,
-} from "openclaw/plugin-sdk/conversation-runtime";
-import { dispatchPluginInteractiveHandler } from "openclaw/plugin-sdk/plugin-runtime";
+} from "jarvis/plugin-sdk/conversation-runtime";
+import { dispatchPluginInteractiveHandler } from "jarvis/plugin-sdk/plugin-runtime";
 import {
   createInboundDebouncer,
   resolveInboundDebounceMs,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { buildCommandsPaginationKeyboard } from "openclaw/plugin-sdk/reply-runtime";
+} from "jarvis/plugin-sdk/reply-runtime";
+import { buildCommandsPaginationKeyboard } from "jarvis/plugin-sdk/reply-runtime";
 import {
   buildModelsProviderData,
   formatModelsAvailableHeader,
-} from "openclaw/plugin-sdk/reply-runtime";
-import { resolveStoredModelOverride } from "openclaw/plugin-sdk/reply-runtime";
-import { buildCommandsMessagePaginated } from "openclaw/plugin-sdk/reply-runtime";
-import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
-import { resolveThreadSessionKeys } from "openclaw/plugin-sdk/routing";
-import { danger, logVerbose, warn } from "openclaw/plugin-sdk/runtime-env";
+} from "jarvis/plugin-sdk/reply-runtime";
+import { resolveStoredModelOverride } from "jarvis/plugin-sdk/reply-runtime";
+import { buildCommandsMessagePaginated } from "jarvis/plugin-sdk/reply-runtime";
+import { resolveAgentRoute } from "jarvis/plugin-sdk/routing";
+import { resolveThreadSessionKeys } from "jarvis/plugin-sdk/routing";
+import { danger, logVerbose, warn } from "jarvis/plugin-sdk/runtime-env";
 import { withTelegramApiErrorLogging } from "./api-logging.js";
 import {
   isSenderAllowed,

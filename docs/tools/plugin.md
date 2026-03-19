@@ -1,5 +1,5 @@
 ---
-summary: "OpenClaw plugins/extensions: discovery, config, and safety"
+summary: "JARVIS plugins/extensions: discovery, config, and safety"
 read_when:
   - Adding or modifying plugins/extensions
   - Documenting plugin install or load rules
@@ -13,22 +13,22 @@ title: "Plugins"
 
 A plugin is either:
 
-- a native **OpenClaw plugin** (`openclaw.plugin.json` + runtime module), or
+- a native **JARVIS plugin** (`jarvis.plugin.json` + runtime module), or
 - a compatible **bundle** (`.codex-plugin/plugin.json` or `.claude-plugin/plugin.json`)
 
-Both show up under `openclaw plugins`, but only native OpenClaw plugins execute
+Both show up under `jarvis plugins`, but only native JARVIS plugins execute
 runtime code in-process.
 
 1. See what is already loaded:
 
 ```bash
-openclaw plugins list
+jarvis plugins list
 ```
 
 2. Install an official plugin (example: Voice Call):
 
 ```bash
-openclaw plugins install @openclaw/voice-call
+jarvis plugins install @jarvis/voice-call
 ```
 
 Npm specs are registry-only. See [install rules](/cli/plugins#install) for
@@ -43,19 +43,19 @@ Need the bundle compatibility details? See [Plugin bundles](/plugins/bundles).
 For compatible bundles, install from a local directory or archive:
 
 ```bash
-openclaw plugins install ./my-bundle
-openclaw plugins install ./my-bundle.tgz
+jarvis plugins install ./my-bundle
+jarvis plugins install ./my-bundle.tgz
 ```
 
 For Claude marketplace installs, list the marketplace first, then install by
 marketplace entry name:
 
 ```bash
-openclaw plugins marketplace list <marketplace-name>
-openclaw plugins install <plugin-name>@<marketplace-name>
+jarvis plugins marketplace list <marketplace-name>
+jarvis plugins install <plugin-name>@<marketplace-name>
 ```
 
-OpenClaw resolves known Claude marketplace names from
+JARVIS resolves known Claude marketplace names from
 `~/.claude/plugins/known_marketplaces.json`. You can also pass an explicit
 marketplace source with `--marketplace`.
 
@@ -63,22 +63,22 @@ marketplace source with `--marketplace`.
 
 ### Installable plugins
 
-These are published to npm and installed with `openclaw plugins install`:
+These are published to npm and installed with `jarvis plugins install`:
 
 | Plugin          | Package                | Docs                               |
 | --------------- | ---------------------- | ---------------------------------- |
-| Matrix          | `@openclaw/matrix`     | [Matrix](/channels/matrix)         |
-| Microsoft Teams | `@openclaw/msteams`    | [MS Teams](/channels/msteams)      |
-| Nostr           | `@openclaw/nostr`      | [Nostr](/channels/nostr)           |
-| Voice Call      | `@openclaw/voice-call` | [Voice Call](/plugins/voice-call)  |
-| Zalo            | `@openclaw/zalo`       | [Zalo](/channels/zalo)             |
-| Zalo Personal   | `@openclaw/zalouser`   | [Zalo Personal](/plugins/zalouser) |
+| Matrix          | `@jarvis/matrix`     | [Matrix](/channels/matrix)         |
+| Microsoft Teams | `@jarvis/msteams`    | [MS Teams](/channels/msteams)      |
+| Nostr           | `@jarvis/nostr`      | [Nostr](/channels/nostr)           |
+| Voice Call      | `@jarvis/voice-call` | [Voice Call](/plugins/voice-call)  |
+| Zalo            | `@jarvis/zalo`       | [Zalo](/channels/zalo)             |
+| Zalo Personal   | `@jarvis/zalouser`   | [Zalo Personal](/plugins/zalouser) |
 
 Microsoft Teams is plugin-only as of 2026.1.15.
 
 ### Bundled plugins
 
-These ship with OpenClaw and are enabled by default unless noted.
+These ship with JARVIS and are enabled by default unless noted.
 
 **Memory:**
 
@@ -99,7 +99,7 @@ These ship with OpenClaw and are enabled by default unless noted.
 
 ## Compatible bundles
 
-OpenClaw also recognizes compatible external bundle layouts:
+JARVIS also recognizes compatible external bundle layouts:
 
 - Codex-style bundles: `.codex-plugin/plugin.json`
 - Claude-style bundles: `.claude-plugin/plugin.json` or the default Claude
@@ -146,8 +146,8 @@ Validation rules (strict):
 - Unknown `channels.<id>` keys are **errors** unless a plugin manifest declares
   the channel id.
 - Native plugin config is validated using the JSON Schema embedded in
-  `openclaw.plugin.json` (`configSchema`).
-- Compatible bundles currently do not expose native OpenClaw config schemas.
+  `jarvis.plugin.json` (`configSchema`).
+- Compatible bundles currently do not expose native JARVIS config schemas.
 - If a plugin is disabled, its config is preserved and a **warning** is emitted.
 
 ### Disabled vs missing vs invalid
@@ -158,12 +158,12 @@ These states are intentionally different:
 - **missing**: config references a plugin id that discovery did not find
 - **invalid**: plugin exists, but its config does not match the declared schema
 
-OpenClaw preserves config for disabled plugins so toggling them back on is not
+JARVIS preserves config for disabled plugins so toggling them back on is not
 destructive.
 
 ## Discovery and precedence
 
-OpenClaw scans, in order:
+JARVIS scans, in order:
 
 1. Config paths
 
@@ -171,24 +171,24 @@ OpenClaw scans, in order:
 
 2. Workspace extensions
 
-- `<workspace>/.openclaw/extensions/*.ts`
-- `<workspace>/.openclaw/extensions/*/index.ts`
+- `<workspace>/.jarvis/extensions/*.ts`
+- `<workspace>/.jarvis/extensions/*/index.ts`
 
 3. Global extensions
 
-- `~/.openclaw/extensions/*.ts`
-- `~/.openclaw/extensions/*/index.ts`
+- `~/.jarvis/extensions/*.ts`
+- `~/.jarvis/extensions/*/index.ts`
 
-4. Bundled extensions (shipped with OpenClaw; mixed default-on/default-off)
+4. Bundled extensions (shipped with JARVIS; mixed default-on/default-off)
 
-- `<openclaw>/dist/extensions/*` in packaged installs
+- `<jarvis>/dist/extensions/*` in packaged installs
 - `<workspace>/dist-runtime/extensions/*` in local built checkouts
 - `<workspace>/extensions/*` in source/Vitest workflows
 
 Many bundled provider plugins are enabled by default so model catalogs/runtime
 hooks stay available without extra setup. Others still require explicit
 enablement via `plugins.entries.<id>.enabled` or
-`openclaw plugins enable <id>`.
+`jarvis plugins enable <id>`.
 
 Bundled plugin runtime dependencies are owned by each plugin package. Packaged
 builds stage opted-in bundled dependencies under
@@ -253,43 +253,43 @@ Default plugin ids:
 - Package packs: `package.json` `name`
 - Standalone file: file base name (`~/.../voice-call.ts` -> `voice-call`)
 
-If a plugin exports `id`, OpenClaw uses it but warns when it does not match the
+If a plugin exports `id`, JARVIS uses it but warns when it does not match the
 configured id.
 
 ## Inspection
 
 ```bash
-openclaw plugins inspect openai        # deep detail on one plugin
-openclaw plugins inspect openai --json # machine-readable
-openclaw plugins list                  # compact inventory
-openclaw plugins status                # operational summary
-openclaw plugins doctor                # issue-focused diagnostics
+jarvis plugins inspect openai        # deep detail on one plugin
+jarvis plugins inspect openai --json # machine-readable
+jarvis plugins list                  # compact inventory
+jarvis plugins status                # operational summary
+jarvis plugins doctor                # issue-focused diagnostics
 ```
 
 ## CLI
 
 ```bash
-openclaw plugins list
-openclaw plugins inspect <id>
-openclaw plugins install <path>                 # copy a local file/dir into ~/.openclaw/extensions/<id>
-openclaw plugins install ./extensions/voice-call # relative path ok
-openclaw plugins install ./plugin.tgz           # install from a local tarball
-openclaw plugins install ./plugin.zip           # install from a local zip
-openclaw plugins install -l ./extensions/voice-call # link (no copy) for dev
-openclaw plugins install @openclaw/voice-call   # install from npm
-openclaw plugins install @openclaw/voice-call --pin # store exact resolved name@version
-openclaw plugins update <id>
-openclaw plugins update --all
-openclaw plugins enable <id>
-openclaw plugins disable <id>
-openclaw plugins doctor
+jarvis plugins list
+jarvis plugins inspect <id>
+jarvis plugins install <path>                 # copy a local file/dir into ~/.jarvis/extensions/<id>
+jarvis plugins install ./extensions/voice-call # relative path ok
+jarvis plugins install ./plugin.tgz           # install from a local tarball
+jarvis plugins install ./plugin.zip           # install from a local zip
+jarvis plugins install -l ./extensions/voice-call # link (no copy) for dev
+jarvis plugins install @jarvis/voice-call   # install from npm
+jarvis plugins install @jarvis/voice-call --pin # store exact resolved name@version
+jarvis plugins update <id>
+jarvis plugins update --all
+jarvis plugins enable <id>
+jarvis plugins disable <id>
+jarvis plugins doctor
 ```
 
-See [`openclaw plugins` CLI reference](/cli/plugins) for full details on each
+See [`jarvis plugins` CLI reference](/cli/plugins) for full details on each
 command (install rules, inspect output, marketplace installs, uninstall).
 
 Plugins may also register their own top-level commands (example:
-`openclaw voicecall`).
+`jarvis voicecall`).
 
 ## Plugin API (overview)
 

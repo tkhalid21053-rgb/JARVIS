@@ -1,5 +1,5 @@
-import { definePluginEntry } from "openclaw/plugin-sdk/core";
-import { buildElevenLabsSpeechProvider } from "openclaw/plugin-sdk/speech";
+import { definePluginEntry } from "jarvis/plugin-sdk/core";
+import { buildElevenLabsSpeechProvider } from "jarvis/plugin-sdk/speech";
 
 export default definePluginEntry({
   id: "elevenlabs",

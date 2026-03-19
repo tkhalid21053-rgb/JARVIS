@@ -1,5 +1,5 @@
-import { createNonExitingRuntime, type RuntimeEnv } from "openclaw/plugin-sdk/runtime-env";
-import { normalizeStringEntries } from "openclaw/plugin-sdk/text-runtime";
+import { createNonExitingRuntime, type RuntimeEnv } from "jarvis/plugin-sdk/runtime-env";
+import { normalizeStringEntries } from "jarvis/plugin-sdk/text-runtime";
 import type { MonitorIMessageOpts } from "./types.js";
 
 export function resolveRuntime(opts: MonitorIMessageOpts): RuntimeEnv {

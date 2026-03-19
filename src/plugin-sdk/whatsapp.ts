@@ -1,5 +1,5 @@
 export type { ChannelMessageActionName } from "../channels/plugins/types.js";
-export type { OpenClawConfig } from "../config/config.js";
+export type { JARVISConfig } from "../config/config.js";
 export type { DmPolicy, GroupPolicy, WhatsAppAccountConfig } from "../config/types.js";
 export type { WebChannelStatus, WebMonitorTuning } from "../../extensions/whatsapp/runtime-api.js";
 export type {
@@ -9,7 +9,7 @@ export type {
 export type {
   ChannelMessageActionContext,
   ChannelPlugin,
-  OpenClawPluginApi,
+  JARVISPluginApi,
   PluginRuntime,
 } from "./channel-plugin-common.js";
 export {
